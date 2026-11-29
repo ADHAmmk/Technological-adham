@@ -1,19 +1,18 @@
 /**
- * Eng. Adham Mohamed — Interactive Portfolio & Web Studio Scripts
+ * Eng. Adham Mohamed — Editorial Author Hero & Interactive Portfolio Scripts
  * Phone: +201013984024
  * GitHub: https://github.com/ADHAmmk
  * LinkedIn: https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/
+ * Khamsat: https://khamsat.com/user/farget_1142
  */
 
 const WHATSAPP_PHONE = "201013984024";
 
-// ── Open WhatsApp Helper ──
 function openWhatsAppWithMessage(message) {
   const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank");
 }
 
-// ── Legacy Compatibility & CTA Functions ──
 function sendWhatsApp() {
   openWhatsAppWithMessage("Hello Eng. Adham, I'd like to inquire about your web design and development services.");
 }
@@ -31,416 +30,649 @@ function sendWhatsApp9() {
 }
 
 function sendServiceWhatsApp(serviceName) {
-  const message = `Hello Eng. Adham, I'm interested in your "${serviceName}" service and would love to discuss the details.`;
-  openWhatsAppWithMessage(message);
+  openWhatsAppWithMessage(`Hello Eng. Adham, I'm interested in your "${serviceName}" service and would love to discuss the details.`);
 }
 
 function submitOrderForm(event) {
   if (event) event.preventDefault();
-
   const siteType = document.getElementById("order-site-type")?.value || "Custom Website";
   const clientName = document.getElementById("order-name")?.value.trim() || "Client";
   const notes = document.getElementById("order-notes")?.value.trim() || "No additional notes";
-
   const message = `Hello Eng. Adham 👋\n\nName: ${clientName}\nProject Type: ${siteType}\nDetails / Notes: ${notes}\n\nPlease share the estimated timeline and quote to get started.`;
-
   openWhatsAppWithMessage(message);
 }
 
-// ── 1. Interactive Golden Constellation Particles Canvas ──
-function initParticlesCanvas() {
-  const canvas = document.getElementById("particles-canvas");
-  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const ctx = canvas.getContext("2d");
-  let particles = [];
-  const mouse = { x: null, y: null, radius: 135 };
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    createParticles();
-  }
-
-  function createParticles() {
-    const count = Math.min(Math.floor((canvas.width * canvas.height) / 22000), 65);
-    particles = [];
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        size: Math.random() * 2 + 1,
-        isGold: Math.random() > 0.3
-      });
+/* ── 0. DARK / LIGHT THEME TOGGLE ── */
+(function applyInitialTheme() {
+  try {
+    const saved = localStorage.getItem("adham_theme_v1");
+    if (saved === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
     }
-  }
+  } catch {}
+})();
 
-  window.addEventListener("mousemove", (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
-
-  window.addEventListener("mouseleave", () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
-  window.addEventListener("resize", resize);
-  resize();
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-      if (mouse.x !== null && mouse.y !== null) {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < mouse.radius) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          p.x -= (dx / dist) * force * 1.4;
-          p.y -= (dy / dist) * force * 1.4;
-        }
-      }
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = p.isGold ? "rgba(229, 190, 83, 0.55)" : "rgba(56, 189, 248, 0.45)";
-      ctx.fill();
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(201, 168, 76, ${(1 - dist / 130) * 0.16})`;
-          ctx.lineWidth = 0.7;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
+function initThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const syncAria = () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    btn.setAttribute("aria-pressed", String(isDark));
+    btn.setAttribute("title", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
+  };
+  syncAria();
+  btn.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const next = isDark ? "light" : "dark";
+    if (next === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
     }
-
-    requestAnimationFrame(animate);
-  }
-
-  animate();
-}
-
-// ── 2. Ambient Cursor Glow & Tool Card Spotlight ──
-function initCursorEffects() {
-  const cursorGlow = document.getElementById("cursor-glow");
-  const spotlightCards = document.querySelectorAll(".tool-card");
-
-  if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
-    document.addEventListener("mousemove", (e) => {
-      cursorGlow.style.opacity = "1";
-      cursorGlow.style.left = `${e.clientX}px`;
-      cursorGlow.style.top = `${e.clientY}px`;
-    });
-
-    document.addEventListener("mouseleave", () => {
-      cursorGlow.style.opacity = "0";
-    });
-  }
-
-  spotlightCards.forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty("--spotlight-x", `${x}%`);
-      card.style.setProperty("--spotlight-y", `${y}%`);
-    });
+    try {
+      localStorage.setItem("adham_theme_v1", next);
+    } catch {}
+    syncAria();
   });
 }
 
-// ── 3. Animated Typewriter Effect (English) ──
-function initTypewriter() {
-  const target = document.getElementById("typing-role");
-  if (!target) return;
+/* ── 1. INK SPLASH OPENING ── */
+function initInkSplash() {
+  const hero = document.getElementById("top");
+  const splash = document.getElementById("ea-splash");
+  if (!hero) return;
 
-  const roles = [
-    "Front-End Web Developer & UI Designer",
-    "Building Fast, Interactive & Animated Websites",
-    "Crafting Responsive Stores & Landing Pages"
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!splash || reduced) {
+    hero.classList.add("is-started");
+    if (splash) splash.classList.add("is-done");
+    return;
+  }
+
+  let opened = false;
+  document.documentElement.style.overflow = "hidden";
+
+  function openHero() {
+    if (opened) return;
+    opened = true;
+    hero.classList.add("is-started");
+    document.documentElement.style.overflow = "";
+
+    const radius = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 30;
+    const start = performance.now();
+    const duration = 850;
+
+    function animateMask(now) {
+      const t = Math.min((now - start) / duration, 1);
+      // easeInOutCubic (SWEEP_EASE feel)
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const r = radius * eased;
+      const edge = Math.max(0, r - 1);
+      const mask = `radial-gradient(circle ${r}px at 50% 50%, transparent ${edge}px, #000 ${r}px)`;
+      splash.style.maskImage = mask;
+      splash.style.webkitMaskImage = mask;
+
+      if (t < 1) {
+        requestAnimationFrame(animateMask);
+      } else {
+        splash.classList.add("is-done");
+      }
+    }
+
+    requestAnimationFrame(animateMask);
+  }
+
+  const fontWait = Promise.race([
+    document.fonts.ready,
+    new Promise((res) => setTimeout(res, 1100))
+  ]);
+
+  fontWait.then(() => {
+    splash.classList.add("is-tracing");
+    setTimeout(openHero, 1450);
+  });
+
+  splash.addEventListener("pointerdown", openHero);
+  window.addEventListener("keydown", openHero, { once: true });
+}
+
+/* ── 2. CUSTOM INK CURSOR, PARALLAX DEPTH & INK SPOTLIGHT ── */
+function initHeroPointerEffects() {
+  const hero = document.getElementById("top");
+  const canvas = document.getElementById("ea-canvas");
+  const cursorLayer = document.getElementById("ea-cursor-layer");
+  const trailEl = document.getElementById("ea-cursor-trail");
+  const dotEl = document.getElementById("ea-cursor-dot-wrap");
+
+  if (!hero || !canvas) return;
+
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!finePointer || reduced) return;
+
+  hero.classList.add("ea-has-cursor");
+
+  let targetX = -100;
+  let targetY = -100;
+  let trailX = -100;
+  let trailY = -100;
+
+  let spotTargetX = 0;
+  let spotTargetY = 0;
+  let spotCurrX = 0;
+  let spotCurrY = 0;
+  let spotTargetR = 0;
+  let spotCurrR = 0;
+  let spotOpen = false;
+  let spotReady = false;
+
+  let depthTargetX = 0;
+  let depthTargetY = 0;
+  let depthCurrX = 0;
+  let depthCurrY = 0;
+
+  setTimeout(() => {
+    spotReady = true;
+  }, 1900);
+
+  const firstEls = hero.querySelectorAll(".ea-name-first");
+  const lastEls = hero.querySelectorAll(".ea-name-last");
+  const portraitEls = hero.querySelectorAll(".ea-portrait");
+
+  function modeFor(target) {
+    if (!(target instanceof Element)) return "dot";
+    if (target.closest(".ea-book-frame")) return "read";
+    if (target.closest("a, button")) return "link";
+    return "dot";
+  }
+
+  hero.addEventListener("pointermove", (e) => {
+    const heroRect = hero.getBoundingClientRect();
+    targetX = e.clientX - heroRect.left;
+    targetY = e.clientY - heroRect.top;
+
+    if (cursorLayer) {
+      cursorLayer.setAttribute("data-mode", modeFor(e.target));
+    }
+    if (trailEl) trailEl.style.opacity = "1";
+    if (dotEl) dotEl.style.opacity = "1";
+
+    depthTargetX = (e.clientX / window.innerWidth) * 2 - 1;
+    depthTargetY = (e.clientY / window.innerHeight) * 2 - 1;
+
+    if (spotReady) {
+      const cRect = canvas.getBoundingClientRect();
+      const sx = e.clientX - cRect.left;
+      const sy = e.clientY - cRect.top;
+      if (!spotOpen) {
+        spotOpen = true;
+        if (spotCurrR < 1) {
+          spotCurrX = sx;
+          spotCurrY = sy;
+        }
+        spotTargetR = 145;
+      }
+      spotTargetX = sx;
+      spotTargetY = sy;
+    }
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    if (trailEl) trailEl.style.opacity = "0";
+    if (dotEl) dotEl.style.opacity = "0";
+    depthTargetX = 0;
+    depthTargetY = 0;
+    spotOpen = false;
+    spotTargetR = 0;
+  });
+
+  function loop() {
+    trailX += (targetX - trailX) * 0.24;
+    trailY += (targetY - trailY) * 0.24;
+
+    if (dotEl) dotEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+    if (trailEl) trailEl.style.transform = `translate3d(${trailX}px, ${trailY}px, 0)`;
+
+    depthCurrX += (depthTargetX - depthCurrX) * 0.08;
+    depthCurrY += (depthTargetY - depthCurrY) * 0.08;
+
+    firstEls.forEach((el) => {
+      el.style.transform = `translate3d(${depthCurrX * -6}px, ${depthCurrY * -2.4}px, 0)`;
+    });
+    lastEls.forEach((el) => {
+      el.style.transform = `translate3d(${depthCurrX * -9}px, ${depthCurrY * -2.7}px, 0)`;
+    });
+    portraitEls.forEach((el) => {
+      el.style.transform = `translate3d(${depthCurrX * 14}px, 0, 0)`;
+    });
+
+    spotCurrX += (spotTargetX - spotCurrX) * 0.24;
+    spotCurrY += (spotTargetY - spotCurrY) * 0.24;
+    spotCurrR += (spotTargetR - spotCurrR) * 0.14;
+
+    canvas.style.setProperty("--ea-spot-x", `${spotCurrX}px`);
+    canvas.style.setProperty("--ea-spot-y", `${spotCurrY}px`);
+    canvas.style.setProperty("--ea-spot-r", `${spotCurrR}px`);
+
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+}
+
+/* ── 3. 3D HARDCOVER PROJECT CAROUSEL (.ea-book) ── */
+function initBookCarousel() {
+  const frame = document.getElementById("ea-book-frame");
+  const stage = document.getElementById("ea-book-stage");
+  const labelEl = document.getElementById("ea-book-label");
+  const topicsEl = document.getElementById("ea-book-topics");
+  const arrowLink = document.getElementById("ea-book-arrow");
+  const liveRegion = document.getElementById("ea-book-live");
+
+  if (!frame || !stage) return;
+
+  const BOOKS = [
+    {
+      label: "Featured Project",
+      title: "EL SADAT SCHOOL",
+      coverLines: ["EL SADAT", "BOYS", "SCHOOL"],
+      topics: ["Education", "Portal"],
+      art: "sunrise",
+      colors: { cover: "#f8dccb", type: "#171412", spine: "#ff4829" },
+      chapter: "Case 01",
+      chapterTitle: "School Portal",
+      text: "A structured digital portal built for school announcements, schedules, and student info.",
+      href: "https://el-sadat-school.vercel.app/",
+      folio: "01"
+    },
+    {
+      label: "Featured Project",
+      title: "IPHONE APPLE",
+      coverLines: ["IPHONE", "APPLE", "SHOWCASE"],
+      topics: ["Tech", "Product UI"],
+      art: "lamp",
+      colors: { cover: "#d3e3d2", type: "#171412", spine: "#ff4829" },
+      chapter: "Case 02",
+      chapterTitle: "Apple Showcase",
+      text: "A sleek product showcase highlighting iPhone models, specs, and responsive design.",
+      href: "https://i-phone-apple.vercel.app/",
+      folio: "02"
+    },
+    {
+      label: "Featured Project",
+      title: "GAMING STORE",
+      coverLines: ["PUBG &", "GAMING", "STORE"],
+      topics: ["E-Commerce", "Fast UI"],
+      art: "path",
+      colors: { cover: "#e2daf0", type: "#171412", spine: "#ff4829" },
+      chapter: "Case 03",
+      chapterTitle: "Digital Store",
+      text: "Fast-loading gaming storefront engineered for quick browsing and instant WhatsApp orders.",
+      href: "https://el-bakre-store.vercel.app/",
+      folio: "03"
+    },
+    {
+      label: "Featured Studio",
+      title: "ADHAM STUDIO",
+      coverLines: ["ADHAM", "WEB", "STUDIO"],
+      topics: ["UI/UX", "Code"],
+      art: "days",
+      colors: { cover: "#d3e6f1", type: "#171412", spine: "#ff4829" },
+      chapter: "Case 04",
+      chapterTitle: "Web Craft",
+      text: "Modern HTML5, CSS3, and JavaScript builds crafted with smooth animations and SEO.",
+      href: "#portfolio",
+      folio: "04"
+    }
   ];
 
-  let roleIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-
-  function tick() {
-    const currentText = roles[roleIdx];
-    if (isDeleting) {
-      charIdx--;
-      target.textContent = currentText.substring(0, charIdx);
-    } else {
-      charIdx++;
-      target.textContent = currentText.substring(0, charIdx);
+  function getArtSvg(art) {
+    if (art === "sunrise") {
+      return `<svg class="ea-book-art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="100" height="139" fill="#f8dccb" />
+        <circle cx="50" cy="96" r="38" fill="#fbe7da" />
+        <path d="M20 96a30 30 0 0 1 60 0Z" fill="#ff9f80" />
+        <rect y="96" width="100" height="43" fill="#f3c7ae" />
+        <rect x="14" y="104" width="72" height="2.4" rx="1.2" fill="#eab295" />
+        <rect x="24" y="112" width="52" height="2.4" rx="1.2" fill="#eab295" />
+      </svg>`;
     }
-
-    let delay = isDeleting ? 30 : 58;
-
-    if (!isDeleting && charIdx === currentText.length) {
-      delay = 1900;
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      roleIdx = (roleIdx + 1) % roles.length;
-      delay = 420;
+    if (art === "lamp") {
+      return `<svg class="ea-book-art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="100" height="139" fill="#d3e3d2" />
+        <circle cx="70" cy="86" r="30" fill="#e6efdf" />
+        <circle cx="70" cy="86" r="14" fill="#f6efd9" />
+        <rect x="12" y="112" width="56" height="10" rx="1.5" fill="#8fb59a" />
+        <rect x="18" y="102" width="46" height="10" rx="1.5" fill="#a9c8b1" />
+        <rect x="14" y="92" width="40" height="10" rx="1.5" fill="#f2e9d6" />
+        <rect x="0" y="122" width="100" height="17" fill="#bcd4bd" />
+      </svg>`;
     }
-
-    setTimeout(tick, delay);
+    if (art === "path") {
+      return `<svg class="ea-book-art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="100" height="139" fill="#e2daf0" />
+        <circle cx="84" cy="30" r="7" fill="#f6f1fb" />
+        <path d="M92 139c-10-14-34-14-30-28s24-12 14-26-46-6-50-18" fill="none" stroke="#b4a6d8" stroke-width="8" stroke-linecap="round" />
+        <circle cx="79" cy="128" r="1.6" fill="#f6f1fb" />
+        <circle cx="65" cy="116" r="1.6" fill="#f6f1fb" />
+        <circle cx="73" cy="100" r="1.6" fill="#f6f1fb" />
+      </svg>`;
+    }
+    let dots = "";
+    for (let i = 0; i < 20; i++) {
+      const x = 20 + (i % 5) * 15;
+      const y = 84 + Math.floor(i / 5) * 11;
+      const marked = i === 12;
+      dots += `<circle cx="${x}" cy="${y}" r="${marked ? 5 : 3.4}" fill="${marked ? "#ff9f80" : "#a3c8de"}" />`;
+    }
+    return `<svg class="ea-book-art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="100" height="139" fill="#d3e6f1" />${dots}
+    </svg>`;
   }
 
-  tick();
-}
+  let index = 0;
+  let open = false;
+  let hovered = false;
+  let cycleTimer = null;
+  let swapTimer = null;
+  let tiltX = 0;
+  let tiltY = 0;
 
-// ── 4. 3D Tilt Effect for Hero Photo Card ──
-function init3DTilt() {
-  const card = document.getElementById("hero-photo-tilt");
-  if (!card || !window.matchMedia("(pointer: fine)").matches) return;
+  function applyTransform(slot) {
+    const book3d = slot.querySelector(".ea-book-3d");
+    const cover = slot.querySelector(".ea-book-cover");
+    const shadow = stage.querySelector(".ea-book-shadow");
+    if (!book3d || !cover) return;
 
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
+    const ry = open ? tiltX * 3 : -24 + tiltX * 14;
+    const rx = open ? -tiltY * 2 : 6 - tiltY * 7;
+    const tx = open ? "50%" : "0%";
+    const sc = open ? 1.2 : 1;
+    book3d.style.transform = `translateX(${tx}) scale(${sc}) rotateY(${ry}deg) rotateX(${rx}deg)`;
 
-    const rotateX = ((y - centerY) / centerY) * -9;
-    const rotateY = ((x - centerX) / centerX) * 9;
+    const coverDeg = open ? -178 : hovered ? -34 : 0;
+    cover.style.transform = `rotateY(${coverDeg}deg)`;
+    if (shadow) shadow.style.transform = `scaleX(${open ? 2.1 : 1})`;
+  }
 
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+  function renderBook(animateSlide) {
+    const book = BOOKS[index];
+    const oldSlot = stage.querySelector(".ea-book-slot");
+
+    const slot = document.createElement("span");
+    slot.className = `ea-book-slot${animateSlide ? " is-entering" : ""}`;
+    slot.innerHTML = `
+      <span class="ea-book-3d" style="--ea-cover:${book.colors.cover};--ea-cover-type:${book.colors.type};--ea-spine:${book.colors.spine};">
+        <span class="ea-book-back"></span>
+        <span class="ea-book-edge"></span>
+        <span class="ea-book-spine"><span>${book.title}</span></span>
+        <span class="ea-book-page">
+          <span class="ea-book-page-text">${book.text}</span>
+          <span class="ea-book-folio">${book.folio}</span>
+        </span>
+        <span class="ea-book-hinge">
+          <span class="ea-book-cover">
+            <span class="ea-book-cover-front">
+              ${getArtSvg(book.art)}
+              <span class="ea-book-title">${book.coverLines.map((l) => `<span>${l}</span>`).join("")}</span>
+              <span class="ea-book-byline"><span>ENG. ADHAM MOHAMED</span></span>
+            </span>
+            <span class="ea-book-cover-inside">
+              <span class="ea-book-page-chapter">${book.chapter}</span>
+              <span class="ea-book-inside-title">${book.chapterTitle}</span>
+            </span>
+          </span>
+        </span>
+      </span>
+    `;
+
+    stage.appendChild(slot);
+    applyTransform(slot);
+
+    if (animateSlide) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          slot.classList.remove("is-entering");
+          if (oldSlot) {
+            oldSlot.classList.add("is-leaving");
+            setTimeout(() => oldSlot.remove(), 800);
+          }
+        });
+      });
+    } else if (oldSlot) {
+      oldSlot.remove();
+    }
+
+    if (labelEl) labelEl.textContent = book.label;
+    if (topicsEl) {
+      topicsEl.innerHTML = book.topics
+        .map((t, i) => (i > 0 ? `<span style="color:var(--ea-accent);"> / </span>${t}` : t))
+        .join("");
+    }
+    if (arrowLink) {
+      arrowLink.href = book.href;
+      arrowLink.target = book.href.startsWith("http") ? "_blank" : "_self";
+    }
+    frame.setAttribute("aria-label", `${open ? "Close" : "Open"} ${book.title}`);
+  }
+
+  function scheduleNext() {
+    clearTimeout(cycleTimer);
+    if (hovered || open) return;
+    cycleTimer = setTimeout(() => {
+      index = (index + 1) % BOOKS.length;
+      renderBook(true);
+      scheduleNext();
+    }, 3400);
+  }
+
+  frame.addEventListener("pointerenter", () => {
+    hovered = true;
+    clearTimeout(cycleTimer);
+    const slot = stage.querySelector(".ea-book-slot");
+    if (slot) applyTransform(slot);
   });
 
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+  frame.addEventListener("pointermove", (e) => {
+    const rect = frame.getBoundingClientRect();
+    tiltX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    tiltY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    const slot = stage.querySelector(".ea-book-slot");
+    if (slot) applyTransform(slot);
   });
+
+  frame.addEventListener("pointerleave", () => {
+    hovered = false;
+    tiltX = 0;
+    tiltY = 0;
+    const slot = stage.querySelector(".ea-book-slot");
+    if (slot) applyTransform(slot);
+    scheduleNext();
+  });
+
+  frame.addEventListener("click", () => {
+    clearTimeout(swapTimer);
+    if (!open) {
+      open = true;
+      frame.setAttribute("aria-expanded", "true");
+      const slot = stage.querySelector(".ea-book-slot");
+      if (slot) applyTransform(slot);
+      if (liveRegion) liveRegion.textContent = `${BOOKS[index].title}: ${BOOKS[index].text}`;
+      return;
+    }
+
+    open = false;
+    frame.setAttribute("aria-expanded", "false");
+    const slot = stage.querySelector(".ea-book-slot");
+    if (slot) applyTransform(slot);
+    swapTimer = setTimeout(() => {
+      index = (index + 1) % BOOKS.length;
+      renderBook(true);
+      scheduleNext();
+    }, 620);
+  });
+
+  renderBook(false);
+  scheduleNext();
 }
 
-// ── 5. Scroll Reveals, Animated Skill Bars & Stat Counters ──
-function initScrollReveals() {
-  const revealEls = document.querySelectorAll("[data-reveal]");
-  const skillFills = document.querySelectorAll(".tool-progress-fill");
-  const statCounters = document.querySelectorAll(".stat-num[data-count]");
+/* ── 4. SELF-WRITING LETTER TO TOMORROW (.ea-pad) ── */
+function initTomorrowLetter() {
+  const padInner = document.getElementById("ea-pad-inner");
+  if (!padInner) return;
 
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const delay = entry.target.getAttribute("data-delay");
-          if (delay) {
-            entry.target.style.transitionDelay = `${delay}ms`;
-          }
-          entry.target.classList.add("revealed");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
+  const MESSAGES = [
+    "Every site I ship starts with clean code and honest craft.",
+    "Fast loads, fluid motion, and details visitors actually feel.",
+    "Built for your business today, ready to scale tomorrow.",
+    "Let's turn your next idea into a site people remember."
+  ];
 
-  revealEls.forEach((el) => revealObserver.observe(el));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const skillObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const width = entry.target.getAttribute("data-width") || "90%";
-          entry.target.style.width = width;
-          skillObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.25 }
-  );
+  function tomorrowLabel() {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  }
 
-  skillFills.forEach((bar) => skillObserver.observe(bar));
+  let msgIndex = 0;
 
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const targetVal = parseFloat(el.getAttribute("data-count"));
-        const prefix = el.getAttribute("data-prefix") || "";
-        const suffix = el.getAttribute("data-suffix") || "";
-        const isDecimal = String(targetVal).includes(".");
-        const duration = 1400;
-        const startTime = performance.now();
+  function renderSheet(message, num) {
+    const counterStr = `${String(num + 1).padStart(2, "0")} / ${String(MESSAGES.length).padStart(2, "0")}`;
+    padInner.innerHTML = `
+      <div class="ea-letter-sheet" id="ea-sheet">
+        <p class="ea-letter-eyebrow">Letter to tomorrow</p>
+        <span class="ea-letter-stamp" id="ea-stamp">Sealed</span>
+        <p class="ea-letter-greeting">Dear tomorrow,</p>
+        <p class="ea-letter-read"><span id="ea-typed"></span>${reduced ? "" : '<span class="ea-letter-caret"></span>'}</p>
+        <p class="ea-letter-meta">Note ${counterStr}</p>
+      </div>
+    `;
+  }
 
-        function updateCount(now) {
-          const progress = Math.min((now - startTime) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const current = targetVal * eased;
-          el.textContent = `${prefix}${isDecimal ? current.toFixed(1) : Math.round(current)}${suffix}`;
-          if (progress < 1) {
-            requestAnimationFrame(updateCount);
-          } else {
-            el.textContent = `${prefix}${targetVal}${suffix}`;
-          }
-        }
+  function renderEnvelope() {
+    const date = tomorrowLabel();
+    padInner.innerHTML = `
+      <div class="ea-letter-envelope-view" id="ea-env-view">
+        <p class="ea-letter-eyebrow">Sealed for tomorrow · ${date}</p>
+        <span aria-hidden="true" class="ea-envelope" id="ea-env">
+          <span class="ea-envelope-letter"></span>
+          <span class="ea-envelope-side ea-envelope-left"></span>
+          <span class="ea-envelope-side ea-envelope-right"></span>
+          <span class="ea-envelope-bottom"></span>
+          <span class="ea-envelope-flap"><span class="ea-envelope-flap-shape"></span></span>
+          <span class="ea-wax-seal">A</span>
+          <span class="ea-postmark"><span>Egypt</span><span class="ea-postmark-date">${date}</span></span>
+        </span>
+      </div>
+    `;
 
-        requestAnimationFrame(updateCount);
-        counterObserver.unobserve(el);
-      });
-    },
-    { threshold: 0.4 }
-  );
+    requestAnimationFrame(() => {
+      const view = document.getElementById("ea-env-view");
+      const env = document.getElementById("ea-env");
+      if (view) view.classList.add("is-visible");
+      if (env) env.classList.add("is-sealing");
+    });
 
-  statCounters.forEach((counter) => counterObserver.observe(counter));
+    setTimeout(() => {
+      const view = document.getElementById("ea-env-view");
+      if (view) view.classList.add("is-leaving");
+      setTimeout(() => {
+        msgIndex = (msgIndex + 1) % MESSAGES.length;
+        runCycle();
+      }, 850);
+    }, 4400);
+  }
+
+  function runCycle() {
+    const message = MESSAGES[msgIndex];
+    renderSheet(message, msgIndex);
+    const typedEl = document.getElementById("ea-typed");
+    const stampEl = document.getElementById("ea-stamp");
+    const sheetEl = document.getElementById("ea-sheet");
+
+    if (reduced) {
+      if (typedEl) typedEl.textContent = message;
+      if (stampEl) stampEl.classList.add("is-ready");
+      return;
+    }
+
+    let charIdx = 0;
+
+    function typeNext() {
+      if (charIdx < message.length) {
+        charIdx++;
+        if (typedEl) typedEl.textContent = message.slice(0, charIdx);
+        const prev = message[charIdx - 1];
+        const delay = 62 + (/[,.]/.test(prev) ? 320 : 0);
+        setTimeout(typeNext, delay);
+      } else {
+        if (stampEl) stampEl.classList.add("is-ready");
+        setTimeout(() => {
+          if (stampEl) stampEl.classList.add("is-pressed");
+          setTimeout(() => {
+            if (sheetEl) sheetEl.classList.add("is-exiting");
+            setTimeout(renderEnvelope, 650);
+          }, 750);
+        }, 1200);
+      }
+    }
+
+    setTimeout(typeNext, 900);
+  }
+
+  runCycle();
 }
 
-// ── 6. Interactive Tools Filter Tabs ──
-function initToolsFilter() {
+/* ── 5. SCROLL REVEALS, PROGRESS BAR & SKILL BARS ── */
+function initScrollAndTools() {
+  const scrollBar = document.getElementById("scroll-progress");
+  window.addEventListener("scroll", () => {
+    if (!scrollBar) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0) scrollBar.style.width = `${Math.min((window.scrollY / h) * 100, 100)}%`;
+  }, { passive: true });
+
+  const reveals = document.querySelectorAll("[data-reveal]");
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach((el) => revealObs.observe(el));
+
+  const fills = document.querySelectorAll(".tool-progress-fill");
+  const fillObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.getAttribute("data-width") || "90%";
+        fillObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+  fills.forEach((f) => fillObs.observe(f));
+
   const tabs = document.querySelectorAll(".tool-tab-btn");
   const cards = document.querySelectorAll(".tool-card");
-  if (!tabs.length || !cards.length) return;
-
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       tabs.forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
-
-      const category = tab.getAttribute("data-filter");
+      const filter = tab.getAttribute("data-filter");
       cards.forEach((card) => {
-        const cardCat = card.getAttribute("data-category");
-        if (category === "all" || cardCat === category) {
-          card.classList.remove("hidden-tool");
-          card.classList.add("revealed");
-        } else {
-          card.classList.add("hidden-tool");
-        }
+        const match = filter === "all" || card.getAttribute("data-category") === filter;
+        card.classList.toggle("hidden-tool", !match);
+        if (match) card.classList.add("revealed");
       });
     });
   });
 }
 
-// ── 7. Button Click Ripple Effect ──
-function initButtonRipples() {
-  const buttons = document.querySelectorAll(".btn, .social-pill-btn, .nav-cta-btn");
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", function (e) {
-      const rect = this.getBoundingClientRect();
-      const circle = document.createElement("span");
-      const diameter = Math.max(rect.width, rect.height);
-      const radius = diameter / 2;
-
-      circle.style.width = circle.style.height = `${diameter}px`;
-      circle.style.left = `${e.clientX - rect.left - radius}px`;
-      circle.style.top = `${e.clientY - rect.top - radius}px`;
-      circle.classList.add("btn-ripple");
-
-      const existing = this.querySelector(".btn-ripple");
-      if (existing) existing.remove();
-
-      this.appendChild(circle);
-      setTimeout(() => circle.remove(), 620);
-    });
-  });
-}
-
-// ── 8. Scroll Progress, Navbar Blur & Active ScrollSpy ──
-function initScrollEffects() {
-  const header = document.querySelector("header");
-  const backToTopBtn = document.getElementById("back-to-top");
-  const scrollBar = document.getElementById("scroll-progress");
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-menu a.nav-link");
-
-  function onScroll() {
-    const scrollPos = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-    if (scrollBar && docHeight > 0) {
-      const progress = Math.min((scrollPos / docHeight) * 100, 100);
-      scrollBar.style.width = `${progress}%`;
-    }
-
-    if (header) {
-      header.classList.toggle("scrolled", scrollPos > 50);
-    }
-
-    if (backToTopBtn) {
-      backToTopBtn.classList.toggle("visible", scrollPos > 400);
-    }
-
-    let currentId = "";
-    sections.forEach((section) => {
-      const top = section.offsetTop - 130;
-      if (scrollPos >= top) {
-        currentId = section.getAttribute("id");
-      }
-    });
-
-    navLinks.forEach((link) => {
-      link.classList.remove("active-link");
-      if (link.getAttribute("href") === `#${currentId}`) {
-        link.classList.add("active-link");
-      }
-    });
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-}
-
-// ── 9. Mobile Menu & FAQ Accordion ──
-function initNavAndFaq() {
-  const menuToggle = document.getElementById("menu-toggle");
-  const navMenu = document.getElementById("nav-menu");
-
-  if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", () => {
-      navMenu.classList.toggle("active");
-      const isOpen = navMenu.classList.contains("active");
-      menuToggle.innerHTML = isOpen ? "✕" : "☰";
-      menuToggle.setAttribute("aria-expanded", isOpen);
-    });
-
-    navMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navMenu.classList.remove("active");
-        menuToggle.innerHTML = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  const faqItems = document.querySelectorAll(".faq-item");
-  faqItems.forEach((item) => {
-    const question = item.querySelector(".faq-question");
-    if (question) {
-      question.addEventListener("click", () => {
-        const isCurrentActive = item.classList.contains("active");
-        faqItems.forEach((otherItem) => {
-          if (otherItem !== item) otherItem.classList.remove("active");
-        });
-        item.classList.toggle("active", !isCurrentActive);
-      });
-    }
-  });
-}
-
-// ── 10. Continuous Moving "What Clients Say" Reviews Chat Stream ──
+/* ── 6. CONTINUOUS MOVING REVIEWS STREAM + WRITE A REVIEW ── */
 function initInteractiveReviews() {
   const viewport = document.getElementById("reviews-viewport");
   const track = document.getElementById("reviews-grid");
@@ -499,7 +731,7 @@ function initInteractiveReviews() {
       name: "Youssef Haddad",
       role: "Founder — Gaming Top-Up Store",
       rating: 5,
-      text: "Super responsive across all devices and great taste in dark UI aesthetics. Support after handover was genuinely quick and helpful.",
+      text: "Super responsive across all devices and great taste in editorial UI aesthetics. Support after handover was genuinely quick and helpful.",
       badge: "Verified Client",
       time: "3 weeks ago",
       likes: 13,
@@ -540,40 +772,19 @@ function initInteractiveReviews() {
     }
   ];
 
-  function loadCustomReviews() {
+  function loadJson(key, fallback) {
     try {
-      const raw = localStorage.getItem(STORAGE_REVIEWS_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
     } catch {
-      return [];
+      return fallback;
     }
   }
 
-  function saveCustomReviews(customList) {
+  function saveJson(key, val) {
     try {
-      localStorage.setItem(STORAGE_REVIEWS_KEY, JSON.stringify(customList));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }
-
-  function loadLikesState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_LIKES_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch {
-      return {};
-    }
-  }
-
-  function saveLikesState(state) {
-    try {
-      localStorage.setItem(STORAGE_LIKES_KEY, JSON.stringify(state));
-    } catch {
-      // Ignore storage quota errors
-    }
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {}
   }
 
   function escapeHtml(str) {
@@ -585,14 +796,14 @@ function initInteractiveReviews() {
       .replace(/'/g, "&#39;");
   }
 
-  let customReviews = loadCustomReviews();
-  let likesState = loadLikesState();
+  let customReviews = Array.isArray(loadJson(STORAGE_REVIEWS_KEY, [])) ? loadJson(STORAGE_REVIEWS_KEY, []) : [];
+  let likesState = loadJson(STORAGE_LIKES_KEY, {});
   let activeFilter = "all";
   let selectedStars = 5;
   let scrollOffset = 0;
   let singleSetWidth = 0;
   let lastFrameTime = null;
-  const STREAM_SPEED_PX_PER_SEC = 48;
+  let currentBaseCount = 0;
 
   function getAllReviews() {
     return [...customReviews, ...defaultReviews];
@@ -608,20 +819,14 @@ function initInteractiveReviews() {
   function updateSummaryStats() {
     const all = getAllReviews();
     const count = all.length;
-    const avg = count
-      ? (all.reduce((sum, r) => sum + Number(r.rating || 5), 0) / count).toFixed(1)
-      : "5.0";
+    const avg = count ? (all.reduce((s, r) => s + Number(r.rating || 5), 0) / count).toFixed(1) : "5.0";
     if (avgScoreEl) avgScoreEl.textContent = avg;
     if (totalCountEl) totalCountEl.textContent = `${count} Review${count === 1 ? "" : "s"}`;
   }
 
   function renderStarsHtml(rating) {
     const count = Math.max(1, Math.min(5, Number(rating) || 5));
-    let out = "";
-    for (let i = 1; i <= count; i++) {
-      out += "<span>★</span>";
-    }
-    return out;
+    return "<span>★</span>".repeat(count);
   }
 
   function buildCardHtml(rev) {
@@ -634,7 +839,7 @@ function initInteractiveReviews() {
       <div class="review-card" data-rev-id="${escapeHtml(rev.id)}">
         <div>
           <div class="review-card-top">
-            <div class="review-stars" aria-label="${rev.rating} out of 5 stars">${renderStarsHtml(rev.rating)}</div>
+            <div class="review-stars">${renderStarsHtml(rev.rating)}</div>
             <span class="${badgeClass}">${escapeHtml(rev.badge || "Client")}</span>
           </div>
           <div class="review-bubble">
@@ -648,7 +853,7 @@ function initInteractiveReviews() {
         <div class="review-footer-bar">
           <div class="reviewer-meta">
             <div class="reviewer-avatar">${initial}</div>
-            <div style="min-width:0;">
+            <div>
               <div class="reviewer-name">${escapeHtml(rev.name)}</div>
               <div class="reviewer-role">${escapeHtml(rev.role || "Web Client")}</div>
             </div>
@@ -658,119 +863,85 @@ function initInteractiveReviews() {
               <i class="fa-${isLiked ? "solid" : "regular"} fa-heart"></i>
               <span>${likeCount}</span>
             </button>
-            ${
-              rev.isCustom
-                ? `<button type="button" class="delete-review-btn" data-delete-id="${escapeHtml(rev.id)}" title="Remove your review" aria-label="Remove review"><i class="fa-solid fa-trash-can"></i></button>`
-                : ""
-            }
+            ${rev.isCustom ? `<button type="button" class="delete-review-btn" data-delete-id="${escapeHtml(rev.id)}" aria-label="Delete review"><i class="fa-solid fa-trash-can"></i></button>` : ""}
           </div>
         </div>
       </div>
     `;
   }
 
-  function measureSingleSetWidth(baseCount, totalCopies) {
-    if (!baseCount || !totalCopies) {
-      singleSetWidth = 0;
-      return;
-    }
+  function measureWidth() {
     const cards = track.querySelectorAll(".review-card");
-    if (!cards.length) {
+    if (!cards.length || !currentBaseCount) {
       singleSetWidth = 0;
       return;
     }
-    const gapPx = parseFloat(getComputedStyle(track).gap) || 24;
-    const cardWidth = cards[0].getBoundingClientRect().width;
-    singleSetWidth = baseCount * (cardWidth + gapPx);
+    const gapPx = parseFloat(getComputedStyle(track).gap) || 22.4;
+    singleSetWidth = currentBaseCount * (cards[0].getBoundingClientRect().width + gapPx);
   }
-
-  let currentBaseCount = 0;
-  let currentCopies = 2;
 
   function renderReviews(resetOffset = true) {
     const list = getFilteredReviews();
     updateSummaryStats();
+    currentBaseCount = list.length;
 
     if (!list.length) {
-      currentBaseCount = 0;
       singleSetWidth = 0;
       scrollOffset = 0;
       track.style.transform = "translate3d(0, 0, 0)";
-      track.innerHTML = '<div class="reviews-empty-state">No reviews match this filter yet. Be the first to add one!</div>';
+      track.innerHTML = "";
       return;
     }
 
-    currentBaseCount = list.length;
-    currentCopies = list.length === 1 ? 4 : list.length === 2 ? 3 : 2;
-
+    const copies = list.length === 1 ? 4 : list.length === 2 ? 3 : 2;
     let html = "";
-    for (let c = 0; c < currentCopies; c++) {
-      html += list.map(buildCardHtml).join("");
-    }
+    for (let i = 0; i < copies; i++) html += list.map(buildCardHtml).join("");
     track.innerHTML = html;
 
-    if (resetOffset) {
-      scrollOffset = 0;
-    }
-
-    requestAnimationFrame(() => {
-      measureSingleSetWidth(currentBaseCount, currentCopies);
-    });
+    if (resetOffset) scrollOffset = 0;
+    requestAnimationFrame(measureWidth);
   }
 
-  // Continuous Non-Stop Stream Animation Loop
   function streamTick(now) {
     if (lastFrameTime === null) lastFrameTime = now;
     const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
     lastFrameTime = now;
 
     if (singleSetWidth > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      scrollOffset += STREAM_SPEED_PX_PER_SEC * dt;
-      if (scrollOffset >= singleSetWidth) {
-        scrollOffset -= singleSetWidth;
-      }
+      scrollOffset += 48 * dt;
+      if (scrollOffset >= singleSetWidth) scrollOffset -= singleSetWidth;
       track.style.transform = `translate3d(-${scrollOffset}px, 0, 0)`;
     }
-
     requestAnimationFrame(streamTick);
   }
 
-  // Event delegation on track (in-place Like updates so stream NEVER stops or resets!)
   track.addEventListener("click", (e) => {
     const likeBtn = e.target.closest("[data-like-id]");
     if (likeBtn) {
-      e.stopPropagation();
       const id = likeBtn.getAttribute("data-like-id");
       likesState[id] = !likesState[id];
-      saveLikesState(likesState);
-
-      const all = getAllReviews();
-      const targetRev = all.find((r) => r.id === id);
-      const isLiked = Boolean(likesState[id]);
-      const updatedCount = (targetRev?.likes || 0) + (isLiked ? 1 : 0);
-
+      saveJson(STORAGE_LIKES_KEY, likesState);
+      const rev = getAllReviews().find((r) => r.id === id);
+      const liked = Boolean(likesState[id]);
+      const count = (rev?.likes || 0) + (liked ? 1 : 0);
       track.querySelectorAll(`[data-like-id="${CSS.escape(id)}"]`).forEach((btn) => {
-        btn.classList.toggle("liked", isLiked);
-        btn.innerHTML = `<i class="fa-${isLiked ? "solid" : "regular"} fa-heart"></i><span>${updatedCount}</span>`;
+        btn.classList.toggle("liked", liked);
+        btn.innerHTML = `<i class="fa-${liked ? "solid" : "regular"} fa-heart"></i><span>${count}</span>`;
       });
       return;
     }
 
     const delBtn = e.target.closest("[data-delete-id]");
     if (delBtn) {
-      e.stopPropagation();
       const id = delBtn.getAttribute("data-delete-id");
       customReviews = customReviews.filter((r) => r.id !== id);
-      saveCustomReviews(customReviews);
+      saveJson(STORAGE_REVIEWS_KEY, customReviews);
       renderReviews(true);
     }
   });
 
-  window.addEventListener("resize", () => {
-    measureSingleSetWidth(currentBaseCount, currentCopies);
-  });
+  window.addEventListener("resize", measureWidth);
 
-  // Filters
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("active"));
@@ -780,7 +951,6 @@ function initInteractiveReviews() {
     });
   });
 
-  // Toggle Write a Review Composer
   function setComposerOpen(open) {
     if (!composerWrap || !toggleFormBtn) return;
     composerWrap.classList.toggle("open", open);
@@ -788,67 +958,40 @@ function initInteractiveReviews() {
     toggleFormBtn.setAttribute("aria-expanded", String(open));
   }
 
-  if (toggleFormBtn) {
-    toggleFormBtn.addEventListener("click", () => {
-      setComposerOpen(!composerWrap?.classList.contains("open"));
-    });
-  }
+  if (toggleFormBtn) toggleFormBtn.addEventListener("click", () => setComposerOpen(!composerWrap?.classList.contains("open")));
+  if (closeFormBtn) closeFormBtn.addEventListener("click", () => setComposerOpen(false));
 
-  if (closeFormBtn) {
-    closeFormBtn.addEventListener("click", () => setComposerOpen(false));
-  }
-
-  // Interactive 5-Star Picker
-  const ratingLabels = {
-    1: "1/5 — Needs Work",
-    2: "2/5 — Fair",
-    3: "3/5 — Good",
-    4: "4/5 — Very Good",
-    5: "5/5 — Outstanding!"
-  };
-
-  function paintStars(activeCount, hoveredCount = 0) {
+  const labels = { 1: "1/5 — Needs Work", 2: "2/5 — Fair", 3: "3/5 — Good", 4: "4/5 — Very Good", 5: "5/5 — Outstanding!" };
+  function paintStars(active, hover = 0) {
     if (!starPicker) return;
-    starPicker.querySelectorAll(".star-pick-btn").forEach((btn) => {
-      const val = Number(btn.getAttribute("data-star"));
-      btn.classList.toggle("active", val <= activeCount);
-      btn.classList.toggle("hovered", hoveredCount > 0 && val <= hoveredCount);
+    starPicker.querySelectorAll(".star-pick-btn").forEach((b) => {
+      const v = Number(b.getAttribute("data-star"));
+      b.classList.toggle("active", v <= active);
+      b.classList.toggle("hovered", hover > 0 && v <= hover);
     });
-    const displayVal = hoveredCount || activeCount;
-    if (ratingLabel) ratingLabel.textContent = ratingLabels[displayVal] || ratingLabels[5];
+    if (ratingLabel) ratingLabel.textContent = labels[hover || active] || labels[5];
   }
 
   if (starPicker) {
-    starPicker.querySelectorAll(".star-pick-btn").forEach((btn) => {
-      btn.addEventListener("mouseenter", () => {
-        paintStars(selectedStars, Number(btn.getAttribute("data-star")));
-      });
-      btn.addEventListener("click", () => {
-        selectedStars = Number(btn.getAttribute("data-star"));
+    starPicker.querySelectorAll(".star-pick-btn").forEach((b) => {
+      b.addEventListener("mouseenter", () => paintStars(selectedStars, Number(b.getAttribute("data-star"))));
+      b.addEventListener("click", () => {
+        selectedStars = Number(b.getAttribute("data-star"));
         paintStars(selectedStars, 0);
       });
     });
-
-    starPicker.addEventListener("mouseleave", () => {
-      paintStars(selectedStars, 0);
-    });
+    starPicker.addEventListener("mouseleave", () => paintStars(selectedStars, 0));
   }
 
-  // Submit New Review
   if (composerForm) {
     composerForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const nameInput = document.getElementById("rev-name");
-      const roleInput = document.getElementById("rev-role");
-      const commentInput = document.getElementById("rev-comment");
-
-      const name = nameInput?.value.trim();
-      const role = roleInput?.value.trim() || "Website Visitor";
-      const text = commentInput?.value.trim();
-
+      const name = document.getElementById("rev-name")?.value.trim();
+      const role = document.getElementById("rev-role")?.value.trim() || "Website Visitor";
+      const text = document.getElementById("rev-comment")?.value.trim();
       if (!name || !text) return;
 
-      const newRev = {
+      customReviews.unshift({
         id: `custom-${Date.now()}`,
         name,
         role,
@@ -858,27 +1001,20 @@ function initInteractiveReviews() {
         time: "Just now",
         likes: 0,
         isCustom: true
-      };
-
-      customReviews.unshift(newRev);
-      saveCustomReviews(customReviews);
-
-      activeFilter = "all";
-      filterBtns.forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-rating-filter") === "all");
       });
+      saveJson(STORAGE_REVIEWS_KEY, customReviews);
+      activeFilter = "all";
+      filterBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-rating-filter") === "all"));
       renderReviews(true);
-
       composerForm.reset();
       selectedStars = 5;
       paintStars(5, 0);
-
       if (toastEl) {
         toastEl.textContent = "✓ Thanks! Your review is now live.";
         setTimeout(() => {
           toastEl.textContent = "";
           setComposerOpen(false);
-        }, 1600);
+        }, 1500);
       } else {
         setComposerOpen(false);
       }
@@ -890,16 +1026,13 @@ function initInteractiveReviews() {
   requestAnimationFrame(streamTick);
 }
 
-// ── Initialize Everything on DOM Ready ──
+/* ── INIT ALL ── */
 document.addEventListener("DOMContentLoaded", () => {
-  initParticlesCanvas();
-  initCursorEffects();
-  initTypewriter();
-  init3DTilt();
-  initScrollReveals();
-  initToolsFilter();
-  initButtonRipples();
-  initScrollEffects();
-  initNavAndFaq();
+  initThemeToggle();
+  initInkSplash();
+  initHeroPointerEffects();
+  initBookCarousel();
+  initTomorrowLetter();
+  initScrollAndTools();
   initInteractiveReviews();
 });

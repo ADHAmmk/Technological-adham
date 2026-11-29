@@ -7,16 +7,16 @@
     <meta name="google-site-verification" content="_aU5YYXmU2YvGy8Y7TqDUoqO58o-6gWKZ0hLddtIbnk" />
     <title>Eng. Adham Mohamed | Web Developer &amp; UI Designer</title>
     <meta name="description"
-        content="Personal portfolio of Eng. Adham Mohamed — Web Developer & UI Designer building fast, modern, responsive, and SEO-ready websites.">
+        content="Editorial portfolio of Eng. Adham Mohamed — Web Developer & UI Designer crafting fast, modern, interactive websites.">
     <meta name="keywords"
-        content="Adham Mohamed, Eng. Adham Mohamed, Web Developer, Front-End Developer, ADHAmmk, UI Designer, Egypt">
-    <meta name="theme-color" content="#060911">
+        content="Adham Mohamed, Eng. Adham Mohamed, Web Developer, UI Designer, ADHAmmk, Khamsat, Egypt">
+    <meta name="theme-color" content="#f6f4f0">
 
-    <!-- Fonts & Icons -->
+    <!-- Fonts (Inter 900, Figtree, IBM Plex Mono) & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@800;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -29,1083 +29,686 @@
 
 <body>
 
-    <!-- Top Scroll Progress Bar -->
+    <!-- Top Scroll Progress -->
     <div class="scroll-progress-bar" id="scroll-progress"></div>
 
-    <!-- Interactive Background Particles & Ambient Glows -->
-    <canvas id="particles-canvas"></canvas>
-    <div class="bg-grid-pattern"></div>
-    <div class="ambient-glow-top"></div>
-    <div class="ambient-glow-right"></div>
-    <div class="cursor-glow" id="cursor-glow"></div>
+    <!-- SVG Filters for Ink Duotone & 2px Proof Outline -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;">
+        <filter id="ea-ink-duotone" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix"
+                values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+            <feComponentTransfer>
+                <feFuncR type="table" tableValues="0.090 0.25 1 0.965" />
+                <feFuncG type="table" tableValues="0.078 0.215 0.282 0.957" />
+                <feFuncB type="table" tableValues="0.071 0.195 0.161 0.941" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="ea-ink-outline">
+            <feMorphology in="SourceAlpha" operator="erode" radius="2" result="inside" />
+            <feComposite in="SourceGraphic" in2="inside" operator="out" />
+        </filter>
+    </svg>
 
-    <!-- Header / Navbar -->
-    <header>
-        <div class="nav-container">
-            <a href="#hero" class="brand-logo">
-                <div class="logo-icon">
-                    <img src="Adham web.png" alt="Eng. Adham Mohamed Logo">
-                </div>
-                <div class="logo-text">
-                    <span class="logo-title">Eng. Adham</span>
-                    <span class="logo-sub">Web Developer &amp; UI Designer</span>
-                </div>
-            </a>
-
-            <div class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
-                ☰
-            </div>
-
-            <ul class="nav-menu" id="nav-menu">
-                <li><a class="nav-link active-link" href="#hero">About</a></li>
-                <li><a class="nav-link" href="#tools">Tools</a></li>
-                <li><a class="nav-link" href="#features">Why Me</a></li>
-                <li><a class="nav-link" href="#services">Services</a></li>
-                <li><a class="nav-link" href="#portfolio">Projects</a></li>
-                <li><a class="nav-link" href="#process">Process</a></li>
-                <li><a class="nav-link" href="#faq">FAQ</a></li>
-                <li class="nav-social-group">
-                    <a class="nav-social-icon" href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                    <a class="nav-social-icon" href="https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-                    <a class="nav-social-icon khamsat" href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer" aria-label="Khamsat" title="Khamsat">
-                        <span class="khamsat-glyph">5</span>
-                    </a>
-                </li>
-                <li>
-                    <button class="nav-cta-btn" onclick="sendWhatsApp6()">
-                        <span>Hire Me</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.85rem;"></i>
-                    </button>
-                </li>
-            </ul>
+    <!-- Ink Splash Opening Scene -->
+    <div class="ea-splash" id="ea-splash" aria-hidden="true">
+        <div class="ea-wrap ea-splash-top">
+            <p class="ea-splash-roles">
+                <span>Web Developer</span>
+                <span style="color:var(--ea-accent);">/</span>
+                <span>UI Designer</span>
+                <span style="color:var(--ea-accent);">/</span>
+                <span>Front-End</span>
+            </p>
+            <span class="ea-splash-skip">Click to enter</span>
         </div>
-    </header>
 
-    <!-- Main Content -->
-    <main>
+        <div class="ea-splash-center">
+            <svg viewBox="0 23 1000 414" class="ea-splash-name">
+                <defs>
+                    <clipPath id="ea-splash-wipe-path">
+                        <rect class="ea-splash-wipe" x="0" y="0" width="1000" height="440" />
+                    </clipPath>
+                    <clipPath id="ea-splash-flood-path">
+                        <circle class="ea-splash-flood" cx="0" cy="230" r="70" />
+                    </clipPath>
+                </defs>
+                <g clip-path="url(#ea-splash-wipe-path)" filter="url(#ea-ink-outline)" text-anchor="middle">
+                    <text x="500" y="255" font-size="275" letter-spacing="0.02em" fill="#ff4829">ADHAM</text>
+                    <text x="500" y="424" font-size="185" letter-spacing="0.02em" fill="#f6f4f0">MOHAMED</text>
+                </g>
+                <g clip-path="url(#ea-splash-flood-path)" text-anchor="middle">
+                    <text x="500" y="255" font-size="275" letter-spacing="0.02em" fill="#ff4829">ADHAM</text>
+                    <text x="500" y="424" font-size="185" letter-spacing="0.02em" fill="#f6f4f0">MOHAMED</text>
+                </g>
+            </svg>
+        </div>
+    </div>
 
-        <!-- Personal Split Hero Section (LEFT: Personal Photo | RIGHT: Name & About Me) -->
-        <section class="hero" id="hero">
-            <div class="container">
-                <div class="hero-split-grid">
+    <!-- ==================================================================
+         EDITORIAL HERO (ELIAS-INSPIRED)
+         ================================================================== -->
+    <section id="top" class="ea-hero" aria-label="Eng. Adham Mohamed">
+        <!-- Custom Ink Cursor -->
+        <div class="ea-cursor-layer" id="ea-cursor-layer" data-mode="dot" aria-hidden="true">
+            <div class="ea-cursor-trail" id="ea-cursor-trail">
+                <div class="ea-cursor-ring"></div>
+                <div class="ea-cursor-disc">Click</div>
+            </div>
+            <div class="ea-cursor-dot-wrap" id="ea-cursor-dot-wrap">
+                <div class="ea-cursor-dot"></div>
+            </div>
+        </div>
 
-                    <!-- Left Column: Personal Photo with 3D Tilt & Orbit Rings -->
-                    <div class="hero-photo-col">
-                        <div class="photo-stage">
-                            <div class="photo-aura"></div>
-                            <div class="orbit-ring orbit-ring-1"></div>
-                            <div class="orbit-ring orbit-ring-2"></div>
+        <!-- Navbar -->
+        <header class="ea-wrap">
+            <nav aria-label="Main" class="ea-nav">
+                <a href="#top" class="ea-nav-logo">
+                    <span class="ea-nav-logo-inner">Adham</span>
+                </a>
 
-                            <!-- Floating Animated Badges -->
-                            <div class="float-badge float-badge-1">
-                                <i class="fa-solid fa-code"></i>
-                                <span>Clean Code</span>
-                            </div>
-                            <div class="float-badge float-badge-2">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                <span>Animations</span>
-                            </div>
-                            <div class="float-badge float-badge-3">
-                                <i class="fa-solid fa-mobile-screen-button"></i>
-                                <span>Responsive</span>
-                            </div>
+                <p class="ea-nav-status">
+                    <span aria-hidden="true" class="ea-nav-status-dot"></span>
+                    <span>Available</span>
+                    <span aria-hidden="true" style="color:var(--ea-accent);">·</span>
+                    <span style="color:var(--ea-ink);">Dakahlia, Egypt</span>
+                </p>
 
-                            <!-- 3D Interactive Photo Card -->
-                            <div class="photo-card-3d" id="hero-photo-tilt">
-                                <div class="photo-inner">
-                                    <img id="profile-photo" src="adham-photo.jpg" alt="Eng. Adham Mohamed — Web Developer"
-                                        onerror="this.onerror=null; this.src='Adham web.png';">
-                                    <div class="photo-bottom-badge">
-                                        <div>
-                                            <div class="photo-badge-name">Eng. Adham Mohamed</div>
-                                            <div class="photo-badge-role">Web Developer &amp; UI Designer</div>
-                                        </div>
-                                        <span class="photo-live-tag">
-                                            <span class="status-dot" style="width:6px;height:6px;"></span>
-                                            <span>Online</span>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <ul class="ea-nav-left">
+                    <li>
+                        <a href="#tools" class="ea-nav-link">
+                            <span class="ea-roll"><span>Tools</span><span aria-hidden="true">Tools</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#portfolio" class="ea-nav-link">
+                            <span class="ea-roll"><span>Projects</span><span aria-hidden="true">Projects</span></span>
+                        </a>
+                    </li>
+                </ul>
 
-                    <!-- Right Column: Name & Details About Me -->
-                    <div class="hero-info-col">
-                        <div class="hero-status-pill">
-                            <span class="status-dot"></span>
-                            <span>Available for New Web Projects · Freelance</span>
-                        </div>
+                <ul class="ea-nav-right">
+                    <li>
+                        <a href="#services" class="ea-nav-link">
+                            <span class="ea-roll"><span>Services</span><span aria-hidden="true">Services</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#reviews" class="ea-nav-link">
+                            <span class="ea-roll"><span>Reviews</span><span aria-hidden="true">Reviews</span></span>
+                        </a>
+                    </li>
+                </ul>
 
-                        <div class="hero-greeting">
-                            <span class="wave-hand">👋</span>
-                            <span>Hello, I'm</span>
-                        </div>
+                <div class="ea-nav-cta">
+                    <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon theme-icon-moon" aria-hidden="true"></i>
+                        <i class="fa-solid fa-sun theme-icon-sun" aria-hidden="true"></i>
+                    </button>
+                    <a href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer" class="ea-cta ea-cta-diagonal">
+                        <span class="ea-cta-label">GitHub</span>
+                        <span aria-hidden="true" class="ea-cta-mark">
+                            <i class="fa-solid fa-arrow-up-right-from-square ea-cta-arrow ea-cta-arrow-out" style="font-size:12px;"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square ea-cta-arrow ea-cta-arrow-in" style="font-size:12px;"></i>
+                        </span>
+                    </a>
+                </div>
+            </nav>
+        </header>
 
-                        <h1 class="hero-name">
-                            <span class="gold-gradient-text">Eng. Adham Mohamed</span>
+        <!-- Stage Composition -->
+        <div class="ea-wrap ea-stage">
+            <div class="ea-canvas" id="ea-canvas">
+
+                <!-- Giant Name + Portrait + Ink Spotlight Twins -->
+                <div class="ea-figure">
+                    <div class="ea-layer ea-layer-name ea-layer-base">
+                        <h1 class="ea-name">
+                            <span class="sr-only">Adham Mohamed</span>
+                            <span class="ea-name-first" aria-hidden="true">
+                                <span class="ea-letter-mask"><span class="ea-letter-char from-below" style="transition-delay:0.10s">A</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-below" style="transition-delay:0.155s">D</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-below" style="transition-delay:0.21s">H</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-below" style="transition-delay:0.265s">A</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-below" style="transition-delay:0.32s">M</span></span>
+                            </span>
+                            <span class="ea-name-last" aria-hidden="true">
+                                <span class="ea-letter-mask"><span class="ea-letter-char from-above" style="transition-delay:0.58s">M</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-above" style="transition-delay:0.525s">O</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-above" style="transition-delay:0.47s">H</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-above" style="transition-delay:0.415s">A</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-above" style="transition-delay:0.36s">M</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-above" style="transition-delay:0.305s">E</span></span><span class="ea-letter-mask"><span class="ea-letter-char from-above" style="transition-delay:0.25s">D</span></span>
+                            </span>
                         </h1>
+                    </div>
 
-                        <div class="hero-typing-wrap">
-                            <span id="typing-role"></span>
-                            <span class="typing-cursor">|</span>
+                    <div aria-hidden="true" class="ea-layer ea-layer-name ea-layer-ink">
+                        <div class="ea-name">
+                            <span class="ea-name-first ea-ink-first">ADHAM</span>
+                            <span class="ea-name-last ea-ink-last">MOHAMED</span>
                         </div>
+                    </div>
 
-                        <p class="hero-bio">
-                            I'm a passionate <strong>Web Developer &amp; UI Designer</strong> based in
-                            <strong>Dakahlia, Egypt</strong>. I craft high-speed, interactive websites that blend luxury
-                            dark-mode aesthetics, smooth animations, and clean semantic code — fully responsive across
-                            every screen and optimized for search engines, mentored by <strong>GC School Academy</strong>.
-                        </p>
+                    <div class="ea-layer ea-layer-portrait ea-layer-base">
+                        <img src="adham-photo.png" alt="Eng. Adham Mohamed — Web Developer" class="ea-portrait" fetchpriority="high" decoding="async">
+                    </div>
 
-                        <div class="hero-info-badges">
-                            <span class="info-chip">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <span>Dakahlia, Egypt</span>
+                    <div aria-hidden="true" class="ea-layer ea-layer-portrait ea-layer-ink">
+                        <img src="adham-photo.png" alt="" class="ea-portrait ea-ink-portrait" decoding="async">
+                    </div>
+                </div>
+
+                <!-- Left Intro -->
+                <div class="ea-intro">
+                    <p class="ea-intro-roles">
+                        <span>Web Developer</span>
+                        <span aria-hidden="true" style="color:var(--ea-accent);">/</span>
+                        <span>UI Designer</span>
+                    </p>
+                    <p class="ea-intro-headline">
+                        <span>Crafting fast,</span>
+                        <span>interactive</span>
+                        <span>web experiences.</span>
+                    </p>
+                    <hr class="ea-intro-rule">
+                    <p class="ea-intro-description">
+                        Eng. Adham Mohamed — building modern, responsive, SEO-ready websites from Dakahlia, Egypt, mentored by <a href="https://wa.me/201008872621" target="_blank" rel="noopener noreferrer" style="color:var(--ea-accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Eng. Eabd Alrahman</a>.
+                    </p>
+
+                    <!-- Social Links inside intro column so they never overlap description -->
+                    <ul aria-label="Social links" class="ea-socials">
+                        <li>
+                            <a href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer" class="ea-link ea-social-github">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/" target="_blank" rel="noopener noreferrer" class="ea-link ea-social-linkedin">
+                                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer" class="ea-link ea-social-khamsat">
+                                <span class="khamsat-glyph" aria-hidden="true">5</span>
+                                <span>Khamsat</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Bottom-Right Self-Writing Letter to Tomorrow -->
+                <section aria-label="Letter to tomorrow" class="ea-pad">
+                    <p class="sr-only">Dear tomorrow, every site I ship starts with clean code and honest craft.</p>
+                    <div aria-hidden="true" class="ea-pad-inner" id="ea-pad-inner"></div>
+                </section>
+
+                <!-- Top-Right 3D Interactive Project Book Carousel -->
+                <figure class="ea-book">
+                    <button type="button" aria-expanded="false" aria-label="Open featured project" class="ea-book-frame" id="ea-book-frame">
+                        <span aria-hidden="true" class="ea-book-stage" id="ea-book-stage">
+                            <span class="ea-book-shadow"></span>
+                        </span>
+                    </button>
+                    <p class="sr-only" aria-live="polite" id="ea-book-live"></p>
+
+                    <figcaption class="ea-book-caption">
+                        <span class="ea-book-label" id="ea-book-label">Featured Project</span>
+                        <span class="ea-book-topics" id="ea-book-topics">Education / Portal</span>
+                        <a href="#portfolio" aria-label="Explore project" class="ea-book-arrow" id="ea-book-arrow">
+                            <span class="ea-cta-mark ea-cta-diagonal">
+                                <i class="fa-solid fa-arrow-up-right-from-square ea-cta-arrow ea-cta-arrow-out" style="font-size:11px;"></i>
+                                <i class="fa-solid fa-arrow-up-right-from-square ea-cta-arrow ea-cta-arrow-in" style="font-size:11px;"></i>
                             </span>
-                            <span class="info-chip">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                                <span>GC School Academy</span>
-                            </span>
-                            <span class="info-chip">
-                                <i class="fa-solid fa-laptop-code"></i>
-                                <span>Front-End &amp; UI/UX</span>
-                            </span>
-                        </div>
+                        </a>
+                    </figcaption>
+                </figure>
 
-                        <!-- GitHub, LinkedIn & Khamsat Links -->
-                        <div class="hero-social-row">
-                            <a class="social-pill-btn github" href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer">
-                                <i class="fa-brands fa-github"></i>
-                                <span>GitHub · @ADHAmmk</span>
-                            </a>
-                            <a class="social-pill-btn linkedin" href="https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/" target="_blank" rel="noopener noreferrer">
-                                <i class="fa-brands fa-linkedin"></i>
-                                <span>LinkedIn · Eng. Adham</span>
-                            </a>
-                            <a class="social-pill-btn khamsat" href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer">
-                                <span class="khamsat-glyph">5</span>
-                                <span>Khamsat · Order Services</span>
-                            </a>
-                        </div>
+            </div>
+        </div>
+    </section>
 
-                        <div class="hero-actions">
-                            <button class="btn btn-primary" onclick="sendWhatsApp6()">
-                                <i class="fa-solid fa-rocket rocket-icon-black"></i>
-                                <span>Start Your Project</span>
-                            </button>
-                            <a href="#portfolio" class="btn btn-outline">
-                                <i class="fa-solid fa-layer-group"></i>
-                                <span>View My Work</span>
-                            </a>
-                        </div>
+    <!-- ==================================================================
+         TOOLS & TECH STACK
+         ================================================================== -->
+    <section class="editorial-section alt-paper" id="tools">
+        <div class="section-wrap">
+            <div class="section-header-ed" data-reveal>
+                <div>
+                    <div class="section-eyebrow">Tech Stack &amp; Tools</div>
+                    <h2 class="section-title-ed">Tools &amp; Technologies I Use</h2>
+                </div>
+                <p class="section-sub-ed">
+                    Modern web standards, clean CSS animations, version control, and global edge deployment.
+                </p>
+            </div>
+
+            <div class="tools-filter-tabs" data-reveal>
+                <button class="tool-tab-btn active" data-filter="all">All (8)</button>
+                <button class="tool-tab-btn" data-filter="frontend">Front-End</button>
+                <button class="tool-tab-btn" data-filter="workflow">Git &amp; Hosting</button>
+                <button class="tool-tab-btn" data-filter="design">Design &amp; SEO</button>
+            </div>
+
+            <div class="tools-grid">
+                <div class="tool-card" data-category="frontend" data-reveal>
+                    <div class="tool-card-top">
+                        <div class="tool-icon icon-html"><i class="fa-brands fa-html5"></i></div>
+                        <span class="tool-percent">98%</span>
                     </div>
-
+                    <h3>HTML5</h3>
+                    <p>Semantic structure engineered for accessibility and clean search indexing.</p>
+                    <div class="tool-progress-track"><div class="tool-progress-fill" data-width="98%"></div></div>
                 </div>
 
-                <!-- Animated Key Stats Strip -->
-                <div class="stats-grid" data-reveal>
-                    <div class="stat-item">
-                        <div class="stat-num" data-count="15" data-prefix="+">+15</div>
-                        <div class="stat-label">Delivered Web Projects</div>
+                <div class="tool-card" data-category="frontend" data-reveal>
+                    <div class="tool-card-top">
+                        <div class="tool-icon icon-css"><i class="fa-brands fa-css3-alt"></i></div>
+                        <span class="tool-percent">96%</span>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-num" data-count="99.9" data-suffix="%">99.9%</div>
-                        <div class="stat-label">Speed &amp; Performance</div>
+                    <h3>CSS3 &amp; 3D Motion</h3>
+                    <p>Editorial layouts, Flexbox/Grid, 3D transforms, and responsive breakpoints.</p>
+                    <div class="tool-progress-track"><div class="tool-progress-fill" data-width="96%"></div></div>
+                </div>
+
+                <div class="tool-card" data-category="frontend" data-reveal>
+                    <div class="tool-card-top">
+                        <div class="tool-icon icon-js"><i class="fa-brands fa-js"></i></div>
+                        <span class="tool-percent">92%</span>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-num" data-count="100" data-suffix="%">100%</div>
-                        <div class="stat-label">Mobile Responsive</div>
+                    <h3>JavaScript (ES6+)</h3>
+                    <p>Interactive DOM logic, custom cursors, scroll reveals, and live widgets.</p>
+                    <div class="tool-progress-track"><div class="tool-progress-fill" data-width="92%"></div></div>
+                </div>
+
+                <div class="tool-card" data-category="design" data-reveal>
+                    <div class="tool-card-top">
+                        <div class="tool-icon" style="color:var(--ea-accent);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <span class="tool-percent">95%</span>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-num">24/7</div>
-                        <div class="stat-label">Support &amp; Updates</div>
+                    <h3>UI / UX &amp; Responsive</h3>
+                    <p>Mobile-first layouts crafted for visual clarity and effortless interaction.</p>
+                    <div class="tool-progress-track"><div class="tool-progress-fill" data-width="95%"></div></div>
+                </div>
+
+                <div class="tool-card" data-category="workflow" data-reveal>
+                    <div class="tool-card-top">
+                        <div class="tool-icon icon-git"><i class="fa-brands fa-git-alt"></i></div>
+                        <span class="tool-percent">90%</span>
+                    </div>
+                    <h3>Git Version Control</h3>
+                    <p>Clean branching, commit tracking, and reliable source control.</p>
+                    <div class="tool-progress-track"><div class="tool-progress-fill" data-width="90%"></div></div>
+                </div>
+
+                <div class="tool-card" data-category="workflow" data-reveal>
+                    <div class="tool-card-top">
+                        <div class="tool-icon icon-github"><i class="fa-brands fa-github"></i></div>
+                        <span class="tool-percent">94%</span>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p>Code hosting, portfolio collaboration, and automated project workflows.</p>
+                    <div class="tool-progress-track"><div class="tool-progress-fill" data-width="94%"></div></div>
+                </div>
+
+                <div class="tool-card" data-category="workflow" data-reveal>
+                    <div class="tool-card-top">
+                        <div class="tool-icon icon-vercel"><i class="fa-solid fa-bolt"></i></div>
+                        <span class="tool-percent">95%</span>
+                    </div>
+                    <h3>Vercel Hosting</h3>
+                    <p>Instant global edge deployments with HTTPS/SSL and live previews.</p>
+                    <div class="tool-progress-track"><div class="tool-progress-fill" data-width="95%"></div></div>
+                </div>
+
+                <div class="tool-card" data-category="design" data-reveal>
+                    <div class="tool-card-top">
+                        <div class="tool-icon icon-vscode"><i class="fa-solid fa-terminal"></i></div>
+                        <span class="tool-percent">94%</span>
+                    </div>
+                    <h3>VS Code &amp; SEO Tools</h3>
+                    <p>Fast authoring with Chrome DevTools profiling and Core Web Vitals tuning.</p>
+                    <div class="tool-progress-track"><div class="tool-progress-fill" data-width="94%"></div></div>
+                </div>
+            </div>
+
+            <div class="marquee-wrapper" data-reveal>
+                <div class="marquee-track">
+                    <div class="marquee-pill"><i class="fa-brands fa-html5 icon-html"></i><span>HTML5</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-css3-alt icon-css"></i><span>CSS3</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-js icon-js"></i><span>JavaScript</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-git-alt icon-git"></i><span>Git</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-github icon-github"></i><span>GitHub</span></div>
+                    <div class="marquee-pill"><i class="fa-solid fa-bolt" style="color:var(--ea-accent);"></i><span>Vercel</span></div>
+                    <div class="marquee-pill"><i class="fa-solid fa-gauge-high icon-seo"></i><span>SEO &amp; Speed</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-html5 icon-html"></i><span>HTML5</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-css3-alt icon-css"></i><span>CSS3</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-js icon-js"></i><span>JavaScript</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-git-alt icon-git"></i><span>Git</span></div>
+                    <div class="marquee-pill"><i class="fa-brands fa-github icon-github"></i><span>GitHub</span></div>
+                    <div class="marquee-pill"><i class="fa-solid fa-bolt" style="color:var(--ea-accent);"></i><span>Vercel</span></div>
+                    <div class="marquee-pill"><i class="fa-solid fa-gauge-high icon-seo"></i><span>SEO &amp; Speed</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         LIVE PORTFOLIO SHOWCASE
+         ================================================================== -->
+    <section class="editorial-section" id="portfolio">
+        <div class="section-wrap">
+            <div class="section-header-ed" data-reveal>
+                <div>
+                    <div class="section-eyebrow">Selected Work</div>
+                    <h2 class="section-title-ed">Live Deployed Websites</h2>
+                </div>
+                <a href="m.html" class="ea-cta ea-cta-diagonal">
+                    <span class="ea-cta-label">Full Gallery</span>
+                    <span aria-hidden="true" class="ea-cta-mark">
+                        <i class="fa-solid fa-arrow-up-right-from-square ea-cta-arrow ea-cta-arrow-out" style="font-size:12px;"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square ea-cta-arrow ea-cta-arrow-in" style="font-size:12px;"></i>
+                    </span>
+                </a>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card" data-reveal>
+                    <div class="project-thumb">
+                        <img src="Screenshot 2026-05-18 142209.png" alt="El Sadat Boys School Portal" loading="lazy">
+                        <span class="project-tag-pill">Education</span>
+                    </div>
+                    <div class="project-content">
+                        <div>
+                            <h3>El Sadat Boys School Portal</h3>
+                            <p>Digital portal for school announcements, schedules, and student information.</p>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://el-sadat-school.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-link">
+                                <span>Visit Live Site</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i>
+                            </a>
+                            <span style="color:var(--ea-muted);">Vercel Live</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-reveal>
+                    <div class="project-thumb">
+                        <img src="Screenshot 2026-05-18 142635.png" alt="iPhone Apple Showcase" loading="lazy">
+                        <span class="project-tag-pill">Tech Showcase</span>
+                    </div>
+                    <div class="project-content">
+                        <div>
+                            <h3>iPhone Apple Showcase</h3>
+                            <p>Sleek product showcase highlighting Apple iPhone models and specifications.</p>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://i-phone-apple.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-link">
+                                <span>Visit Live Site</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i>
+                            </a>
+                            <span style="color:var(--ea-muted);">Vercel Live</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-reveal>
+                    <div class="project-thumb">
+                        <img src="Screenshot 2026-05-18 142606.png" alt="Gaming & PUBG Top-Up Store" loading="lazy">
+                        <span class="project-tag-pill">E-Commerce</span>
+                    </div>
+                    <div class="project-content">
+                        <div>
+                            <h3>Gaming &amp; PUBG Top-Up Store</h3>
+                            <p>Fast gaming storefront with clean navigation and instant customer ordering.</p>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://el-bakre-store.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-link">
+                                <span>Visit Live Site</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i>
+                            </a>
+                            <span style="color:var(--ea-muted);">Vercel Live</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Tools & Tech Stack Section (Below Hero) -->
-        <section class="tools-section" id="tools">
-            <div class="container">
-                <div class="section-header" data-reveal>
-                    <div class="section-tag">
-                        <span class="dot"></span>
-                        <span>Tech Stack &amp; Tools</span>
+    <!-- ==================================================================
+         SERVICES & QUICK WHATSAPP QUOTE
+         ================================================================== -->
+    <section class="editorial-section alt-paper" id="services">
+        <div class="section-wrap">
+            <div class="section-header-ed" data-reveal>
+                <div>
+                    <div class="section-eyebrow">Services</div>
+                    <h2 class="section-title-ed">What I Build For You</h2>
+                </div>
+                <p class="section-sub-ed">
+                    Tailored websites, online stores, landing pages, and UI/UX upgrades built for speed.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" data-reveal>
+                    <div>
+                        <span class="service-badge">For Businesses</span>
+                        <h3>Corporate &amp; Business Websites</h3>
+                        <p>Authoritative multi-section websites presenting your services, brand story, and direct contact channels.</p>
                     </div>
-                    <h2 class="section-title">Tools &amp; Technologies I Use</h2>
-                    <p class="section-subtitle">
-                        I rely on modern web standards, clean styling architectures, version control, and cloud deployment tools to ship fast, reliable websites.
-                    </p>
+                    <button type="button" class="ea-cta" onclick="sendServiceWhatsApp('Corporate & Business Website')">
+                        <span class="ea-cta-label">Order Business Site</span>
+                        <span aria-hidden="true" class="ea-cta-mark">
+                            <i class="fa-solid fa-arrow-right ea-cta-arrow ea-cta-arrow-out" style="font-size:12px;"></i>
+                            <i class="fa-solid fa-arrow-right ea-cta-arrow ea-cta-arrow-in" style="font-size:12px;"></i>
+                        </span>
+                    </button>
                 </div>
 
-                <!-- Interactive Filter Tabs -->
-                <div class="tools-filter-tabs" data-reveal>
-                    <button class="tool-tab-btn active" data-filter="all">All (8)</button>
-                    <button class="tool-tab-btn" data-filter="frontend">Front-End</button>
-                    <button class="tool-tab-btn" data-filter="workflow">Git &amp; Deployment</button>
-                    <button class="tool-tab-btn" data-filter="design">Design &amp; SEO</button>
-                </div>
-
-                <!-- Animated Tool Cards -->
-                <div class="tools-grid">
-                    <div class="tool-card" data-category="frontend" data-reveal data-delay="50">
-                        <div class="tool-card-top">
-                            <div class="tool-icon icon-html">
-                                <i class="fa-brands fa-html5"></i>
-                            </div>
-                            <span class="tool-percent">98%</span>
-                        </div>
-                        <h3>HTML5</h3>
-                        <p>Semantic markup engineered for accessibility, structure, and clean search engine indexing.</p>
-                        <div class="tool-progress-track">
-                            <div class="tool-progress-fill" data-width="98%"></div>
-                        </div>
+                <div class="service-card" data-reveal>
+                    <div>
+                        <span class="service-badge">For Online Sales</span>
+                        <h3>E-Commerce &amp; Landing Pages</h3>
+                        <p>High-converting storefronts and ad campaign landing pages with instant WhatsApp ordering flows.</p>
                     </div>
-
-                    <div class="tool-card" data-category="frontend" data-reveal data-delay="120">
-                        <div class="tool-card-top">
-                            <div class="tool-icon icon-css">
-                                <i class="fa-brands fa-css3-alt"></i>
-                            </div>
-                            <span class="tool-percent">96%</span>
-                        </div>
-                        <h3>CSS3 &amp; Animations</h3>
-                        <p>Glassmorphism, Flexbox/Grid systems, 3D transforms, keyframes, and fluid responsiveness.</p>
-                        <div class="tool-progress-track">
-                            <div class="tool-progress-fill" data-width="96%"></div>
-                        </div>
-                    </div>
-
-                    <div class="tool-card" data-category="frontend" data-reveal data-delay="190">
-                        <div class="tool-card-top">
-                            <div class="tool-icon icon-js">
-                                <i class="fa-brands fa-js"></i>
-                            </div>
-                            <span class="tool-percent">92%</span>
-                        </div>
-                        <h3>JavaScript (ES6+)</h3>
-                        <p>Interactive DOM logic, canvas particles, scroll reveals, filters, and WhatsApp integrations.</p>
-                        <div class="tool-progress-track">
-                            <div class="tool-progress-fill" data-width="92%"></div>
-                        </div>
-                    </div>
-
-                    <div class="tool-card" data-category="design" data-reveal data-delay="260">
-                        <div class="tool-card-top">
-                            <div class="tool-icon" style="color: var(--gold-400);">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            </div>
-                            <span class="tool-percent">95%</span>
-                        </div>
-                        <h3>UI / UX &amp; Responsive</h3>
-                        <p>User-first dark &amp; gold interfaces tailored for high visual appeal and mobile comfort.</p>
-                        <div class="tool-progress-track">
-                            <div class="tool-progress-fill" data-width="95%"></div>
-                        </div>
-                    </div>
-
-                    <div class="tool-card" data-category="workflow" data-reveal data-delay="100">
-                        <div class="tool-card-top">
-                            <div class="tool-icon icon-git">
-                                <i class="fa-brands fa-git-alt"></i>
-                            </div>
-                            <span class="tool-percent">90%</span>
-                        </div>
-                        <h3>Git Version Control</h3>
-                        <p>Clean branching, commit tracking, and reliable source management across builds.</p>
-                        <div class="tool-progress-track">
-                            <div class="tool-progress-fill" data-width="90%"></div>
-                        </div>
-                    </div>
-
-                    <div class="tool-card" data-category="workflow" data-reveal data-delay="170">
-                        <div class="tool-card-top">
-                            <div class="tool-icon icon-github">
-                                <i class="fa-brands fa-github"></i>
-                            </div>
-                            <span class="tool-percent">94%</span>
-                        </div>
-                        <h3>GitHub</h3>
-                        <p>Repository hosting, portfolio collaboration, and automated CI/CD workflows.</p>
-                        <div class="tool-progress-track">
-                            <div class="tool-progress-fill" data-width="94%"></div>
-                        </div>
-                    </div>
-
-                    <div class="tool-card" data-category="workflow" data-reveal data-delay="240">
-                        <div class="tool-card-top">
-                            <div class="tool-icon icon-vercel">
-                                <i class="fa-solid fa-bolt"></i>
-                            </div>
-                            <span class="tool-percent">95%</span>
-                        </div>
-                        <h3>Vercel Hosting</h3>
-                        <p>Instant global edge deployments with HTTPS/SSL and zero-downtime live previews.</p>
-                        <div class="tool-progress-track">
-                            <div class="tool-progress-fill" data-width="95%"></div>
-                        </div>
-                    </div>
-
-                    <div class="tool-card" data-category="design" data-reveal data-delay="310">
-                        <div class="tool-card-top">
-                            <div class="tool-icon icon-vscode">
-                                <i class="fa-solid fa-terminal"></i>
-                            </div>
-                            <span class="tool-percent">94%</span>
-                        </div>
-                        <h3>VS Code &amp; SEO Tools</h3>
-                        <p>Fast authoring in VS Code with Chrome DevTools profiling and Core Web Vitals tuning.</p>
-                        <div class="tool-progress-track">
-                            <div class="tool-progress-fill" data-width="94%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Infinite Smooth Marquee Ribbon -->
-                <div class="marquee-wrapper" data-reveal>
-                    <div class="marquee-track">
-                        <div class="marquee-pill"><i class="fa-brands fa-html5 icon-html"></i><span>HTML5</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-css3-alt icon-css"></i><span>CSS3</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-js icon-js"></i><span>JavaScript</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-git-alt icon-git"></i><span>Git</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-github icon-github"></i><span>GitHub</span></div>
-                        <div class="marquee-pill"><i class="fa-solid fa-bolt" style="color:var(--gold-400);"></i><span>Vercel</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-font-awesome" style="color:#60a5fa;"></i><span>Font Awesome</span></div>
-                        <div class="marquee-pill"><i class="fa-solid fa-gauge-high icon-seo"></i><span>SEO &amp; Speed</span></div>
-                        <!-- Duplicate for seamless loop -->
-                        <div class="marquee-pill"><i class="fa-brands fa-html5 icon-html"></i><span>HTML5</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-css3-alt icon-css"></i><span>CSS3</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-js icon-js"></i><span>JavaScript</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-git-alt icon-git"></i><span>Git</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-github icon-github"></i><span>GitHub</span></div>
-                        <div class="marquee-pill"><i class="fa-solid fa-bolt" style="color:var(--gold-400);"></i><span>Vercel</span></div>
-                        <div class="marquee-pill"><i class="fa-brands fa-font-awesome" style="color:#60a5fa;"></i><span>Font Awesome</span></div>
-                        <div class="marquee-pill"><i class="fa-solid fa-gauge-high icon-seo"></i><span>SEO &amp; Speed</span></div>
-                    </div>
+                    <button type="button" class="ea-cta" onclick="sendServiceWhatsApp('E-Commerce & Landing Page')">
+                        <span class="ea-cta-label">Order Store / Page</span>
+                        <span aria-hidden="true" class="ea-cta-mark">
+                            <i class="fa-solid fa-arrow-right ea-cta-arrow ea-cta-arrow-out" style="font-size:12px;"></i>
+                            <i class="fa-solid fa-arrow-right ea-cta-arrow ea-cta-arrow-in" style="font-size:12px;"></i>
+                        </span>
+                    </button>
                 </div>
             </div>
-        </section>
 
-        <!-- Why Choose Us Section -->
-        <section class="features-section" id="features">
-            <div class="container">
-                <div class="section-header" data-reveal>
-                    <div class="section-tag">
-                        <span class="dot"></span>
-                        <span>Why Work With Me</span>
-                    </div>
-                    <h2 class="section-title">Features That Make Your Website Stand Out</h2>
-                    <p class="section-subtitle">
-                        Every website I build combines refined visual polish, blazing loading speeds, and effortless usability.
-                    </p>
-                </div>
-
-                <div class="features-grid">
-                    <div class="feature-card" data-reveal data-delay="60">
-                        <div class="feature-icon-box">
-                            <i class="fa-solid fa-bolt"></i>
-                        </div>
-                        <h3>Ultra-Fast Performance</h3>
-                        <p>Lightweight, optimized websites that load in a flash and keep bounce rates at a minimum.</p>
-                    </div>
-
-                    <div class="feature-card" data-reveal data-delay="120">
-                        <div class="feature-icon-box">
-                            <i class="fa-solid fa-mobile-screen-button"></i>
-                        </div>
-                        <h3>100% Responsive Design</h3>
-                        <p>Fluid layouts that adapt seamlessly across smartphones, tablets, laptops, and 4K monitors.</p>
-                    </div>
-
-                    <div class="feature-card" data-reveal data-delay="180">
-                        <div class="feature-icon-box">
-                            <i class="fa-solid fa-palette"></i>
-                        </div>
-                        <h3>Modern Custom Interfaces</h3>
-                        <p>Bespoke designs reflecting your unique brand identity and impressing visitors from second one.</p>
-                    </div>
-
-                    <div class="feature-card" data-reveal data-delay="240">
-                        <div class="feature-icon-box">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </div>
-                        <h3>SEO-Friendly Structure</h3>
-                        <p>Clean semantic HTML and metadata built around Google best practices for stronger visibility.</p>
-                    </div>
-
-                    <div class="feature-card" data-reveal data-delay="300">
-                        <div class="feature-icon-box">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3>Security &amp; Reliability</h3>
-                        <p>HTTPS encryption via modern cloud hosting alongside clean, dependable front-end engineering.</p>
-                    </div>
-
-                    <div class="feature-card" data-reveal data-delay="360">
-                        <div class="feature-icon-box">
-                            <i class="fa-solid fa-handshake"></i>
-                        </div>
-                        <h3>Dedicated Ongoing Support</h3>
-                        <p>Reliable post-launch assistance, updates, and refinements whenever your business grows.</p>
+            <div class="order-box" id="order" data-reveal>
+                <div>
+                    <div class="section-eyebrow" style="color:var(--ea-accent);">Free Quote</div>
+                    <h2>Ready to Start Your Project?</h2>
+                    <p>Pick your website type and send your details straight to my WhatsApp for a fast timeline and quote.</p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <a href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer" class="reviews-khamsat-link social-pill-github" style="color:#fff; border-color:rgba(255,255,255,0.2); background:rgba(255,255,255,0.06);">
+                            <i class="fa-brands fa-github"></i><span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/" target="_blank" rel="noopener noreferrer" class="reviews-khamsat-link social-pill-linkedin" style="color:#fff; border-color:rgba(56,189,248,0.35); background:rgba(56,189,248,0.1);">
+                            <i class="fa-brands fa-linkedin"></i><span>LinkedIn</span>
+                        </a>
+                        <a href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer" class="reviews-khamsat-link social-pill-khamsat" style="color:#fff;">
+                            <span class="khamsat-glyph">5</span><span>Khamsat</span>
+                        </a>
                     </div>
                 </div>
+
+                <form class="order-form" onsubmit="submitOrderForm(event)">
+                    <div class="form-group">
+                        <label for="order-site-type">Project Type</label>
+                        <select id="order-site-type" class="form-select-dark">
+                            <option value="Corporate & Business Website">Corporate &amp; Business Website</option>
+                            <option value="E-Commerce Online Store">E-Commerce Online Store</option>
+                            <option value="High-Converting Landing Page">High-Converting Landing Page</option>
+                            <option value="Personal Portfolio Website">Personal Portfolio Website</option>
+                            <option value="Website Redesign & Speed Boost">Website Redesign &amp; Speed Boost</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-name">Your Name</label>
+                        <input type="text" id="order-name" class="form-input-dark" placeholder="e.g., Tarek Ibrahim" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-notes">Brief Project Details</label>
+                        <input type="text" id="order-notes" class="form-input-dark" placeholder="e.g., Store with WhatsApp orders">
+                    </div>
+                    <button type="submit" class="btn-accent-solid">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Send Request via WhatsApp</span>
+                    </button>
+                </form>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Services Section -->
-        <section class="services-section" id="services">
-            <div class="container">
-                <div class="section-header" data-reveal>
-                    <div class="section-tag">
-                        <span class="dot"></span>
-                        <span>My Services</span>
-                    </div>
-                    <h2 class="section-title">End-to-End Web Solutions for Your Brand</h2>
-                    <p class="section-subtitle">
-                        Whether you're launching a brand new business or upgrading an existing website, I deliver tailored digital solutions.
-                    </p>
+    <!-- ==================================================================
+         CONTINUOUS MOVING CLIENT REVIEWS + WRITE A REVIEW
+         ================================================================== -->
+    <section class="editorial-section" id="reviews">
+        <div class="section-wrap">
+            <div class="section-header-ed" data-reveal>
+                <div>
+                    <div class="section-eyebrow">Interactive Reviews</div>
+                    <h2 class="section-title-ed">What Clients Say</h2>
                 </div>
-
-                <div class="services-grid">
-                    <!-- Service 1 -->
-                    <div class="service-card" data-reveal data-delay="80">
-                        <div>
-                            <span class="service-badge">For Businesses</span>
-                            <h3 class="service-title">Corporate &amp; Business Websites</h3>
-                            <p class="service-desc">
-                                An authoritative company showcase highlighting your services, story, and portfolio in a clear, trustworthy format.
-                            </p>
-                            <ul class="service-features-list">
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Tailored visual design aligned with your brand</span>
-                                </li>
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Multi-section layout (About, Services, Contact)</span>
-                                </li>
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Direct WhatsApp &amp; social media integration</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <button class="service-cta-link" onclick="sendServiceWhatsApp('Corporate & Business Website')">
-                            <span>Order a Business Website</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                    </div>
-
-                    <!-- Service 2 -->
-                    <div class="service-card" data-reveal data-delay="160">
-                        <div>
-                            <span class="service-badge">For Online Sales</span>
-                            <h3 class="service-title">E-Commerce Stores</h3>
-                            <p class="service-desc">
-                                Smooth, conversion-focused online storefronts designed to display products cleanly and make ordering effortless.
-                            </p>
-                            <ul class="service-features-list">
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Interactive product catalog with quick filters</span>
-                                </li>
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Instant WhatsApp order &amp; checkout flow</span>
-                                </li>
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Mobile-first shopping experience</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <button class="service-cta-link" onclick="sendServiceWhatsApp('E-Commerce Store')">
-                            <span>Order an Online Store</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="service-card" data-reveal data-delay="240">
-                        <div>
-                            <span class="service-badge">For Campaigns</span>
-                            <h3 class="service-title">High-Converting Landing Pages</h3>
-                            <p class="service-desc">
-                                Purpose-built landing pages crafted to capture leads and maximize ROI from your social media and Google ad campaigns.
-                            </p>
-                            <ul class="service-features-list">
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Instant load times to retain ad traffic</span>
-                                </li>
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Persuasive copy &amp; high-visibility CTAs</span>
-                                </li>
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Ready for analytics &amp; tracking pixels</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <button class="service-cta-link" onclick="sendServiceWhatsApp('Landing Page')">
-                            <span>Order a Landing Page</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                    </div>
-
-                    <!-- Service 4 -->
-                    <div class="service-card" data-reveal data-delay="320">
-                        <div>
-                            <span class="service-badge">Optimization</span>
-                            <h3 class="service-title">Website Redesign &amp; Speed Boost</h3>
-                            <p class="service-desc">
-                                Have an outdated or sluggish website? I modernize the UI, fix layout issues, and boost speed and responsiveness.
-                            </p>
-                            <ul class="service-features-list">
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Boost PageSpeed scores toward 95+</span>
-                                </li>
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Fresh modern UI/UX &amp; fluid animations</span>
-                                </li>
-                                <li>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Clean CSS/JS refactoring &amp; bug fixes</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <button class="service-cta-link" onclick="sendServiceWhatsApp('Website Redesign & Speed Boost')">
-                            <span>Upgrade Your Website</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                    </div>
-                </div>
+                <p class="section-sub-ed">
+                    Live continuous client feedback stream — react to any review, filter ratings, or post your own comment.
+                </p>
             </div>
-        </section>
 
-        <!-- Portfolio Showcase Section -->
-        <section class="portfolio-section" id="portfolio">
-            <div class="container">
-                <div class="section-header" data-reveal>
-                    <div class="section-tag">
-                        <span class="dot"></span>
-                        <span>Portfolio</span>
+            <div class="reviews-toolbar" data-reveal>
+                <div class="reviews-summary-group">
+                    <div class="reviews-summary-pill">
+                        <span class="summary-stars">★</span>
+                        <strong id="reviews-avg-score">4.7</strong>
+                        <span>·</span>
+                        <span id="reviews-total-count">7 Reviews</span>
+                        <span class="summary-live-badge"><span class="live-dot-green"></span> Live</span>
                     </div>
-                    <h2 class="section-title">Live Projects I'm Proud Of</h2>
-                    <p class="section-subtitle">
-                        A quick showcase of real websites designed, developed, and deployed live for clients.
-                    </p>
-                </div>
-
-                <div class="projects-grid">
-                    <!-- Project 1: El Sadat School -->
-                    <div class="project-card" data-reveal data-delay="80">
-                        <div class="project-thumb">
-                            <img src="Screenshot 2026-05-18 142209.png" alt="El Sadat Boys School Website" loading="lazy">
-                            <div class="project-overlay">
-                                <span class="project-tag">Education</span>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <div>
-                                <h3 class="project-title">El Sadat Boys School Portal</h3>
-                                <p class="project-desc">
-                                    A structured digital portal for school announcements, schedules, and student information with clean navigation.
-                                </p>
-                            </div>
-                            <div class="project-actions">
-                                <a href="https://el-sadat-school.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-link">
-                                    <span>Visit Live Site</span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                                <span style="font-size: 0.8rem; color: var(--gold-400);">Vercel Live ✓</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: iPhone Apple Store -->
-                    <div class="project-card" data-reveal data-delay="180">
-                        <div class="project-thumb">
-                            <img src="Screenshot 2026-05-18 142635.png" alt="iPhone Apple Showcase Website" loading="lazy">
-                            <div class="project-overlay">
-                                <span class="project-tag">Tech Showcase</span>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <div>
-                                <h3 class="project-title">iPhone Apple Showcase</h3>
-                                <p class="project-desc">
-                                    A sleek product showcase displaying Apple iPhone models, specs, and modern visual highlights.
-                                </p>
-                            </div>
-                            <div class="project-actions">
-                                <a href="https://i-phone-apple.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-link">
-                                    <span>Visit Live Site</span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                                <span style="font-size: 0.8rem; color: var(--gold-400);">Vercel Live ✓</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: PUBG Gaming Store -->
-                    <div class="project-card" data-reveal data-delay="280">
-                        <div class="project-thumb">
-                            <img src="Screenshot 2026-05-18 142606.png" alt="Gaming & PUBG Top-Up Store" loading="lazy">
-                            <div class="project-overlay">
-                                <span class="project-tag">E-Commerce</span>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <div>
-                                <h3 class="project-title">Gaming &amp; PUBG Top-Up Store</h3>
-                                <p class="project-desc">
-                                    A fast-loading gaming storefront for digital top-ups with an intuitive layout and instant customer ordering.
-                                </p>
-                            </div>
-                            <div class="project-actions">
-                                <a href="https://el-bakre-store.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-link">
-                                    <span>Visit Live Site</span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                                <span style="font-size: 0.8rem; color: var(--gold-400);">Vercel Live ✓</span>
-                            </div>
-                        </div>
+                    <div class="reviews-filters">
+                        <button type="button" class="review-filter-btn active" data-rating-filter="all">All</button>
+                        <button type="button" class="review-filter-btn" data-rating-filter="5">5 ★</button>
+                        <button type="button" class="review-filter-btn" data-rating-filter="4">4 ★</button>
                     </div>
                 </div>
 
-                <div style="text-align: center;" data-reveal>
-                    <a href="m.html" class="btn btn-outline" style="padding: 12px 32px;">
-                        <i class="fa-solid fa-images"></i>
-                        <span>Explore Full Project Gallery</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                <div class="reviews-controls">
+                    <a class="reviews-khamsat-link social-pill-khamsat" href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer">
+                        <span class="khamsat-glyph">5</span>
+                        <span>Khamsat</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.72rem;"></i>
                     </a>
+                    <button type="button" class="write-review-btn" id="toggle-review-form" aria-expanded="false">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Write a Review</span>
+                    </button>
                 </div>
             </div>
-        </section>
 
-        <!-- Work Process Section -->
-        <section class="process-section" id="process">
-            <div class="container">
-                <div class="section-header" data-reveal>
-                    <div class="section-tag">
-                        <span class="dot"></span>
-                        <span>How I Work</span>
-                    </div>
-                    <h2 class="section-title">Step-by-Step Website Workflow</h2>
-                    <p class="section-subtitle">
-                        A clear, structured workflow that ensures your website launches on schedule and exceeds expectations.
-                    </p>
-                </div>
-
-                <div class="process-grid">
-                    <div class="process-card" data-reveal data-delay="60">
-                        <span class="process-number">01</span>
-                        <div class="process-icon">
-                            <i class="fa-solid fa-lightbulb"></i>
+            <div class="review-composer-wrap" id="review-composer" aria-hidden="true">
+                <form class="review-composer-card" id="review-composer-form">
+                    <div class="composer-header">
+                        <div>
+                            <h3>Share Your Feedback</h3>
+                            <p style="font-size:0.86rem;color:var(--ea-muted);">Your comment publishes live into the moving stream below.</p>
                         </div>
-                        <h3>Discovery &amp; Planning</h3>
-                        <p>I listen closely to your goals, target audience, and required pages to map out the best structure.</p>
+                        <button type="button" class="composer-close-btn" id="close-review-form" aria-label="Close review form">✕</button>
                     </div>
 
-                    <div class="process-card" data-reveal data-delay="140">
-                        <span class="process-number">02</span>
-                        <div class="process-icon">
-                            <i class="fa-solid fa-pen-ruler"></i>
+                    <div class="composer-rating-row">
+                        <label>Your Rating:</label>
+                        <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Select rating">
+                            <button type="button" class="star-pick-btn active" data-star="1">★</button>
+                            <button type="button" class="star-pick-btn active" data-star="2">★</button>
+                            <button type="button" class="star-pick-btn active" data-star="3">★</button>
+                            <button type="button" class="star-pick-btn active" data-star="4">★</button>
+                            <button type="button" class="star-pick-btn active" data-star="5">★</button>
                         </div>
-                        <h3>UI / UX Design</h3>
-                        <p>I craft a modern, tailored visual layout matching your brand identity and share it for your feedback.</p>
+                        <span class="star-rating-label" id="star-rating-label">5/5 — Outstanding!</span>
                     </div>
 
-                    <div class="process-card" data-reveal data-delay="220">
-                        <span class="process-number">03</span>
-                        <div class="process-icon">
-                            <i class="fa-solid fa-code"></i>
+                    <div class="composer-inputs-row">
+                        <div>
+                            <label for="rev-name" style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:4px;">Your Name</label>
+                            <input type="text" id="rev-name" class="form-input-light" placeholder="e.g., Omar Hassan" maxlength="60" required>
                         </div>
-                        <h3>Clean Development</h3>
-                        <p>I turn the design into fast, clean, responsive code packed with smooth interactions and SEO basics.</p>
-                    </div>
-
-                    <div class="process-card" data-reveal data-delay="300">
-                        <span class="process-number">04</span>
-                        <div class="process-icon">
-                            <i class="fa-solid fa-rocket"></i>
-                        </div>
-                        <h3>Testing &amp; Launch</h3>
-                        <p>I verify performance across browsers and phones, deploy live to fast cloud hosting, and walk you through it.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Project Inquirer Widget -->
-        <section class="order-section" id="order">
-            <div class="container">
-                <div class="order-box" data-reveal="scale">
-                    <div class="order-grid">
-                        <div class="order-info">
-                            <div class="section-tag">
-                                <span class="dot"></span>
-                                <span>Free Quote &amp; Consultation</span>
-                            </div>
-                            <h2>Ready to Launch Your Next Project?</h2>
-                            <p>
-                                Pick the website type you need and share a quick note so we can turn your vision into a polished reality.
-                            </p>
-                            <div class="order-perks">
-                                <div class="order-perk-item">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>100% free technical consultation with zero obligation</span>
-                                </div>
-                                <div class="order-perk-item">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>On-time delivery with strict attention to quality</span>
-                                </div>
-                                <div class="order-perk-item">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Mentored &amp; backed by GC School Academy</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="order-form">
-                            <form onsubmit="submitOrderForm(event)">
-                                <div class="form-group">
-                                    <label for="order-site-type">Project Type</label>
-                                    <select id="order-site-type" class="form-select">
-                                        <option value="Corporate & Business Website">Corporate &amp; Business Website</option>
-                                        <option value="E-Commerce Online Store">E-Commerce Online Store</option>
-                                        <option value="High-Converting Landing Page">High-Converting Landing Page</option>
-                                        <option value="Personal Portfolio Website">Personal Portfolio Website</option>
-                                        <option value="Website Redesign & Speed Boost">Website Redesign &amp; Speed Boost</option>
-                                        <option value="Custom Web Idea">Custom Web Idea</option>
-                                    </select>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="order-name">Your Name</label>
-                                    <input type="text" id="order-name" class="form-input" placeholder="e.g., Tarek Ibrahim" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="order-notes">Brief Project Details</label>
-                                    <input type="text" id="order-notes" class="form-input" placeholder="e.g., I need an online store with WhatsApp orders">
-                                </div>
-
-                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
-                                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #000;"></i>
-                                    <span>Send Request via WhatsApp</span>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Client Testimonials Section -->
-        <section class="reviews-section" id="reviews">
-            <div class="container">
-                <div class="section-header" data-reveal>
-                    <div class="section-tag">
-                        <span class="dot"></span>
-                        <span>Interactive Reviews</span>
-                    </div>
-                    <h2 class="section-title">What Clients Say</h2>
-                    <p class="section-subtitle">
-                        Explore real feedback, react to reviews, filter ratings, or share your own experience working with me.
-                    </p>
-                </div>
-
-                <!-- Interactive Toolbar -->
-                <div class="reviews-toolbar" data-reveal>
-                    <div class="reviews-summary-group">
-                        <div class="reviews-summary-pill">
-                            <span class="summary-stars">★</span>
-                            <strong id="reviews-avg-score">4.7</strong>
-                            <span class="summary-sep">·</span>
-                            <span id="reviews-total-count">7 Reviews</span>
-                            <span class="summary-live-badge"><span class="status-dot" style="width:6px;height:6px;"></span> Live</span>
-                        </div>
-                        <div class="reviews-filters" role="group" aria-label="Filter reviews by rating">
-                            <button type="button" class="review-filter-btn active" data-rating-filter="all">All</button>
-                            <button type="button" class="review-filter-btn" data-rating-filter="5">5 ★</button>
-                            <button type="button" class="review-filter-btn" data-rating-filter="4">4 ★</button>
+                        <div>
+                            <label for="rev-role" style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:4px;">Role / Project (Optional)</label>
+                            <input type="text" id="rev-role" class="form-input-light" placeholder="e.g., Store Owner / Khamsat Client" maxlength="70">
                         </div>
                     </div>
 
-                    <div class="reviews-controls">
-                        <a class="reviews-khamsat-link" href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer">
-                            <span class="khamsat-glyph sm">5</span>
-                            <span>Khamsat</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
-                        </a>
-                        <button type="button" class="write-review-btn" id="toggle-review-form" aria-expanded="false">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                            <span>Write a Review</span>
+                    <div>
+                        <label for="rev-comment" style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:4px;">Your Review</label>
+                        <textarea id="rev-comment" class="form-input-light" rows="3" placeholder="Tell others about the speed, design quality, and communication..." maxlength="320" required></textarea>
+                    </div>
+
+                    <div class="composer-actions">
+                        <button type="submit" class="write-review-btn" style="padding:11px 22px;">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Publish Review</span>
                         </button>
+                        <span class="review-toast" id="review-toast"></span>
                     </div>
-                </div>
-
-                <!-- Expandable Interactive Review Composer -->
-                <div class="review-composer-wrap" id="review-composer" aria-hidden="true">
-                    <form class="review-composer-card" id="review-composer-form">
-                        <div class="composer-header">
-                            <div>
-                                <h3>Share Your Feedback</h3>
-                                <p>Your review appears live right below in the showcase.</p>
-                            </div>
-                            <button type="button" class="composer-close-btn" id="close-review-form" aria-label="Close review form">✕</button>
-                        </div>
-
-                        <div class="composer-rating-row">
-                            <label>Your Rating:</label>
-                            <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Select rating">
-                                <button type="button" class="star-pick-btn active" data-star="1" aria-label="1 star">★</button>
-                                <button type="button" class="star-pick-btn active" data-star="2" aria-label="2 stars">★</button>
-                                <button type="button" class="star-pick-btn active" data-star="3" aria-label="3 stars">★</button>
-                                <button type="button" class="star-pick-btn active" data-star="4" aria-label="4 stars">★</button>
-                                <button type="button" class="star-pick-btn active" data-star="5" aria-label="5 stars">★</button>
-                            </div>
-                            <span class="star-rating-label" id="star-rating-label">5/5 — Outstanding!</span>
-                        </div>
-
-                        <div class="composer-inputs-row">
-                            <div class="form-group">
-                                <label for="rev-name">Your Name</label>
-                                <input type="text" id="rev-name" class="form-input" placeholder="e.g., Omar Hassan" maxlength="60" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="rev-role">Role / Project (Optional)</label>
-                                <input type="text" id="rev-role" class="form-input" placeholder="e.g., Store Owner / Khamsat Client" maxlength="70">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="rev-comment">Your Review</label>
-                            <textarea id="rev-comment" class="form-input composer-textarea" rows="3" placeholder="Tell others about the speed, design quality, and communication..." maxlength="320" required></textarea>
-                        </div>
-
-                        <div class="composer-actions">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fa-solid fa-paper-plane" style="color: #000;"></i>
-                                <span>Publish Review</span>
-                            </button>
-                            <span class="review-toast" id="review-toast"></span>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Moving Interactive Reviews Chat Stream -->
-                <div class="reviews-viewport" id="reviews-viewport" data-reveal>
-                    <div class="reviews-track" id="reviews-grid">
-                        <!-- Populated & streamed continuously by ht.js -->
-                    </div>
-                </div>
+                </form>
             </div>
-        </section>
 
-        <!-- FAQ Section -->
-        <section class="faq-section" id="faq">
-            <div class="container">
-                <div class="section-header" data-reveal>
-                    <div class="section-tag">
-                        <span class="dot"></span>
-                        <span>FAQ</span>
-                    </div>
-                    <h2 class="section-title">Frequently Asked Questions</h2>
-                    <p class="section-subtitle">
-                        Clear, straightforward answers to the most common questions before starting your website.
-                    </p>
-                </div>
-
-                <div class="faq-accordion" data-reveal>
-                    <div class="faq-item active">
-                        <div class="faq-question">
-                            <span>How long does it take to design and build a website?</span>
-                            <span class="faq-chevron">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            Timelines depend on project scope: focused landing pages typically take 3–5 business days, while complete business websites and online stores take around 7–14 business days with regular previews.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Will my website work smoothly on mobile phones?</span>
-                            <span class="faq-chevron">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            Absolutely! I follow a Mobile-First approach so your website looks crisp and works effortlessly on iPhones, Android devices, tablets, and large desktop monitors.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Do you help with hosting and domain setup?</span>
-                            <span class="faq-chevron">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            Yes, I help you set up your custom domain name and deploy on fast, secure cloud hosting (like Vercel) with HTTPS/SSL enabled for 99.9% uptime.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>How do payment and project milestones work?</span>
-                            <span class="faq-chevron">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            Work starts with an initial deposit upon agreement, and the remaining balance is settled once you review the completed website and are 100% satisfied prior to final handover.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Do you provide post-launch support and updates?</span>
-                            <span class="faq-chevron">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            Yes, every project includes a complimentary post-launch support window for minor tweaks and questions, with optional ongoing maintenance whenever you need new features.
-                        </div>
-                    </div>
-                </div>
+            <div class="reviews-viewport" id="reviews-viewport" data-reveal>
+                <div class="reviews-track" id="reviews-grid"></div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Final CTA Banner -->
-        <section class="cta-banner-section" id="contact">
-            <div class="container">
-                <div class="cta-banner" data-reveal="scale">
-                    <h2>Ready to Turn Your Vision Into Digital Reality?</h2>
-                    <p>
-                        Let's build something unforgettable together. Reach out via WhatsApp or connect with me on GitHub, LinkedIn &amp; Khamsat.
-                    </p>
-                    <div class="cta-banner-actions">
-                        <button class="btn btn-primary" onclick="sendWhatsApp6()">
-                            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #000;"></i>
-                            <span>WhatsApp (01013984024)</span>
-                        </button>
-                        <a href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                            <i class="fa-brands fa-github"></i>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                            <i class="fa-brands fa-linkedin" style="color: #38bdf8;"></i>
-                            <span>LinkedIn</span>
-                        </a>
-                        <a href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                            <span class="khamsat-glyph">5</span>
-                            <span>Khamsat</span>
-                        </a>
-                        <a href="tel:01013984024" class="btn btn-outline">
-                            <i class="fa-solid fa-phone" style="color: var(--gold-400);"></i>
-                            <span>Direct Call</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
+    <!-- ==================================================================
+         FOOTER
+         ================================================================== -->
     <footer>
-        <div class="container">
+        <div class="section-wrap">
             <div class="footer-grid">
-                <div class="footer-col footer-about">
-                    <a href="#hero" class="brand-logo" style="margin-bottom: 10px;">
-                        <div class="logo-icon">
-                            <img src="Adham web.png" alt="Eng. Adham Mohamed Logo">
-                        </div>
-                        <div class="logo-text">
-                            <span class="logo-title">Eng. Adham</span>
-                            <span class="logo-sub">Web Developer &amp; UI Designer</span>
-                        </div>
-                    </a>
-                    <p>
-                        Eng. Adham Mohamed — Crafting modern, fast, and interactive web experiences with clean code and tailored UI/UX, mentored by
-                        <a href="https://www.gcschool.tech/" target="_blank" rel="noopener noreferrer" style="color: var(--gold-400); font-weight: 700;">GC School</a>.
-                    </p>
-                    <div class="footer-socials">
-                        <a class="nav-social-icon" href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
-                        <a class="nav-social-icon" href="https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                        <a class="nav-social-icon khamsat" href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer" aria-label="Khamsat">
-                            <span class="khamsat-glyph">5</span>
-                        </a>
-                        <a class="nav-social-icon" href="https://wa.me/201013984024" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                <div class="footer-col">
+                    <div class="footer-brand">Eng. Adham</div>
+                    <p>Eng. Adham Mohamed — Crafting modern, fast, interactive websites with clean code and editorial design, mentored by <a href="https://wa.me/201008872621" target="_blank" rel="noopener noreferrer" style="color:var(--ea-accent);">Eng. Eabd Alrahman</a>.</p>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
+                    <h4>Sections</h4>
                     <ul class="footer-links">
-                        <li><a href="#hero">About Me</a></li>
+                        <li><a href="#top">Home</a></li>
                         <li><a href="#tools">Tools &amp; Stack</a></li>
-                        <li><a href="#features">Why Me</a></li>
-                        <li><a href="#services">Services</a></li>
                         <li><a href="#portfolio">Projects</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Profiles</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub (@ADHAmmk)</a></li>
+                        <li><a href="https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer"><span class="khamsat-glyph">5</span> Khamsat (@farget_1142)</a></li>
                         <li><a href="m.html">Full Gallery</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Official Links</h4>
-                    <ul class="footer-links">
-                        <li><a href="https://github.com/ADHAmmk" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub (@ADHAmmk)</a></li>
-                        <li><a href="https://www.linkedin.com/in/eng-adham-mohamed-16ab2240a/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a></li>
-                        <li><a href="https://khamsat.com/user/farget_1142" target="_blank" rel="noopener noreferrer"><span class="khamsat-glyph sm">5</span> Khamsat (@farget_1142)</a></li>
-                        <li><a href="#services">Business Websites</a></li>
-                        <li><a href="#services">Online Stores</a></li>
-                        <li><a href="#faq">FAQ</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Contact Info</h4>
+                    <h4>Contact</h4>
                     <div class="footer-contact-info">
-                        <div class="contact-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            <span>El-Sinbillawein, Dakahlia, Egypt</span>
-                        </div>
-                        <div class="contact-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                            <span>+20 101 398 4024</span>
-                        </div>
-                        <div class="contact-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                            <a href="https://www.gcschool.tech/" target="_blank" rel="noopener noreferrer">GC School Academy</a>
-                        </div>
+                        <div class="contact-item">El-Sinbillawein, Dakahlia, Egypt</div>
+                        <div class="contact-item">+20 101 398 4024</div>
+                        <div class="contact-item"><a href="https://wa.me/201008872621" target="_blank" rel="noopener noreferrer" style="color:var(--ea-accent);">Eng. Eabd Alrahman</a></div>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <div>
-                    &copy; 2026 <strong>Eng. Adham Mohamed</strong> — All rights reserved. Crafted with precision.
-                </div>
-                <div>
-                    Technical Mentorship: <a href="https://www.gcschool.tech/" target="_blank" rel="noopener noreferrer">GC School Academy</a>
-                </div>
+                <div>&copy; 2026 <strong>Eng. Adham Mohamed</strong> — All rights reserved.</div>
+                <div>Technical Mentorship: <a href="https://wa.me/201008872621" target="_blank" rel="noopener noreferrer">Eng. Eabd Alrahman</a></div>
             </div>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Button -->
+    <!-- Floating WhatsApp -->
     <a href="https://wa.me/201013984024?text=Hello%20Eng.%20Adham%2C%20I%27d%20like%20to%20discuss%20building%20a%20professional%20website."
         class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor">
@@ -1114,14 +717,6 @@
         <span>Chat on WhatsApp</span>
     </a>
 
-    <!-- Back to Top Button -->
-    <div class="back-to-top" id="back-to-top" aria-label="Back to Top">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
-    </div>
-
-    <!-- JavaScript -->
     <script src="ht.js"></script>
 </body>
 
